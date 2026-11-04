@@ -17,6 +17,7 @@ const DAYS = {
     ],
     exercises: [
     { id:"bench_press",   name:"Press de Banca",           sets:4, reps:"6-8",    weight:42.5, rest:150, note:"Solo si la muñeca está cómoda y estable",     next:"45kg x 6-8",         w4:"45kg x 8" },
+    { id:"pullups",       name:"Pull Ups Asistidas",        sets:4, reps:"6-10",     weight:25,   rest:120, note:"25kg asistencia",                     next:"4x8", w4:"4x10", isAssist:true },
     { id:"cable_row",     name:"Remo Sentado",             sets:4, reps:"8-12",   weight:45,   rest:90,  note:"Agarre neutro si resulta más cómodo",         next:"50kg",               w4:"55kg" },
     { id:"incline_db1",   name:"Incline DB Press",         sets:3, reps:"8-10",   weight:32,   rest:90,  note:"Si molesta muñeca cambiar a press sentado",   next:"32kg x 10",          w4:"32kg x 10 + RIR" },
     { id:"pec_fly1",      name:"Pec Fly",                  sets:3, reps:"10-15",  weight:50,   rest:45,  note:"Recorrido controlado, sin estirar de más",    next:"55kg",               w4:"60kg" },
@@ -36,7 +37,7 @@ const DAYS = {
     { id:"hack_squat",    name:"Hack Squat 45°",          sets:3, reps:"10-12",    weight:40, rest:90,  note:"Empezar con carga claramente controlable", next:"40kg x 12",             w4:"40kg x 12 + RIR" },
     { id:"glute_kickback",name:"Glute Kickback",          sets:3, reps:"12-20",    weight:35, rest:45,  note:"Sin arquear la zona lumbar",               next:"35kg x 12",             w4:"35kg x 12 + RIR" },
     { id:"abductor",      name:"Abductor Machine",        sets:3, reps:"15-25",    weight:45, rest:45,  note:"Pausa breve al abrir",                     next:"45kg x 20",             w4:"45kg x 25" },
-    { id:"leg_curl",      name:"Curl Femoral",            sets:2, reps:"15-20",    weight:30, rest:60,  note:"Mantenimiento de isquiotibiales",          next:"30kg x 15-20",          w4:"35kg" },
+    { id:"leg_curl",      name:"Curl Femoral",            sets:3, reps:"15-20",    weight:30, rest:60,  note:"Mantenimiento de isquiotibiales",          next:"30kg x 15-20",          w4:"35kg" },
     { id:"calf_raise",    name:"Standing Calf Raise",     sets:3, reps:"15",       weight:45, rest:45,                                                   next:"50kg",                  w4:"55kg" },
   ]},
   3: { name: "Pecho, Espalda y Brazos",
