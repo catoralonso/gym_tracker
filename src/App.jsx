@@ -4,8 +4,37 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "rec
 // Load Syne font
 const fontLink = document.createElement("link");
 fontLink.rel = "stylesheet";
-fontLink.href = "https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&display=swap";
+fontLink.href = "https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap";
 document.head.appendChild(fontLink);
+
+// Synthwave look: sky gradient, sun, moving neon grid, glowing titles (all styles stay in this file)
+const synthStyle = document.createElement("style");
+synthStyle.textContent = `
+  html { background:#0d0221 !important; }
+  body { margin:0; background:transparent !important; color:#f8f1ff; min-height:100vh; }
+  #root { width:auto; max-width:none; margin:0; border:none; text-align:left; display:block; }  /* undo Vite starter index.css */
+  body::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background:
+      radial-gradient(circle at 50% 62%, #ffd319 0, #ff8c42 8vh, #ff2a6d 15vh, transparent 15.3vh),
+      radial-gradient(ellipse at 50% 62%, #ff2a6d55 0, transparent 45%),
+      linear-gradient(180deg, #0d0221 0%, #1b0a3d 35%, #541388 61.8%, #0d0221 62%); }
+  body::after { content:""; position:fixed; left:-50%; right:-50%; bottom:0; height:38vh; z-index:-1; pointer-events:none;
+    background-image: linear-gradient(#ff2a6d88 2px, transparent 2px), linear-gradient(90deg, #ff2a6d88 2px, transparent 2px);
+    background-color: #0d0221; background-size: 60px 60px; transform: perspective(280px) rotateX(55deg); transform-origin: top center;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 45%); mask-image: linear-gradient(to bottom, transparent, #000 45%);
+    animation: synthGrid 3s linear infinite; }
+  @keyframes synthGrid { to { background-position: 0 60px; } }
+  @media (prefers-reduced-motion: reduce) { body::after { animation:none; } }
+  div[style*="font-size: 28px"], div[style*="font-size: 22px"] {
+    font-family:'Orbitron', sans-serif !important; letter-spacing:1px; color:#ff6ec7;
+    text-shadow: 0 0 6px #ff2a6d, 0 0 18px #ff2a6daa; }
+  [style*="monospace"] { font-family:'Share Tech Mono', monospace !important; }
+  button[style*="background: rgb(255, 42, 109)"] { box-shadow: 0 0 14px #ff2a6daa, 0 0 2px #fff inset; text-shadow: 0 0 6px #fff8; }
+  input:focus, select:focus { border-color:#01cdfe !important; box-shadow: 0 0 0 1px #01cdfe, 0 0 12px #01cdfe88; }
+  ::selection { background:#ff2a6d; color:#fff; }
+  * { scrollbar-color: #ff2a6d #1a0b2e; }
+`;
+document.head.appendChild(synthStyle);
 
 const DAYS = {
   1: { name: "Pecho, Espalda y Brazos",
@@ -295,30 +324,30 @@ const fmtDur  = s => s==null?"duración desconocida":s>=3600?`${Math.floor(s/360
 const fmtHour = iso => new Date(iso).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
 
 const C = {
-  bg:        "#0a0a0f",
-  surface:   "#13111a",
-  surface2:  "#1c1828",
-  border:    "#2a2440",
-  borderHi:  "#3d3460",
-  text:      "#f1f0ff",
-  muted:     "#6b6880",
-  orange:    "#7c3aed",
-  orangeHi:  "#a855f7",
-  orangeDim: "#2e1065",
-  green:     "#22c55e",
-  greenDim:  "#166534",
-  red:       "#ef4444",
-  redDim:    "#7f1d1d",
-  yellow:    "#eab308",
-  yellowHi:  "#fbbf24",
-  accent:    "#7c3aed",
-  accentHi:  "#a855f7",
-  accentDim: "#2e1065",
+  bg:        "rgba(13,2,33,0.55)",  
+  surface:   "rgba(26,11,46,0.92)",
+  surface2:  "rgba(36,16,64,0.95)",
+  border:    "#4a2a80",
+  borderHi:  "#ff2a6d",
+  text:      "#f8f1ff",
+  muted:     "#a493d1",
+  orange:    "#ff2a6d",  
+  orangeHi:  "#ff6ec7",
+  orangeDim: "#4a0d33",
+  green:     "#05ffa1",   
+  greenDim:  "#04452f",
+  red:       "#ff3864",
+  redDim:    "#4d0a20",
+  yellow:    "#f9c80e",
+  yellowHi:  "#ffe66d",
+  accent:    "#01cdfe",   
+  accentHi:  "#05d9e8",
+  accentDim: "#06304a",
 };
 
-const FONT = "'Syne', system-ui, sans-serif";
-const card  = { background:C.surface,  border:`1px solid ${C.border}`,  borderRadius:14, padding:"14px 18px" };
-const card2 = { background:C.surface2, border:`1px solid ${C.border}`,  borderRadius:12, padding:"12px 16px" };
+const FONT = "'Rajdhani', system-ui, sans-serif";
+const card  = { background:C.surface,  border:`1px solid ${C.border}`,  borderRadius:14, padding:"14px 18px", boxShadow:`0 0 14px ${C.orange}22, inset 0 0 24px #0006` };
+const card2 = { background:C.surface2, border:`1px solid ${C.border}`,  borderRadius:12, padding:"12px 16px", boxShadow:`0 0 10px ${C.accent}1f` };
 
 export default function GymTracker() {
   const [view,        setView]        = useState("home");
@@ -699,9 +728,8 @@ export default function GymTracker() {
 
   // Phone frame wrapper for workout views on desktop
   const phoneWrap = (content) => !mob ? (
-    <div style={{background:"#050505", display:"flex", justifyContent:"center", alignItems:"flex-start", minHeight:"100vh", padding:"28px 20px"}}>
-      <div style={{width:400, background:C.bg, borderRadius:44, overflow:"hidden", border:"8px solid #1c1c1c", boxShadow:"0 40px 100px rgba(0,0,0,0.95)", minHeight:700}}>
-        {content}
+    <div style={{background:"transparent", display:"flex", justifyContent:"center", alignItems:"flex-start", minHeight:"100vh", padding:"28px 20px"}}>
+      <div style={{width:400, background:"rgba(13,2,33,0.85)", borderRadius:44, overflow:"hidden", border:`3px solid ${C.orange}`, boxShadow:`0 0 24px ${C.orange}aa, 0 0 60px ${C.accent}44, inset 0 0 20px ${C.orange}33`, minHeight:700}}>        {content}
       </div>
     </div>
   ) : content;
