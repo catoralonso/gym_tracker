@@ -16,13 +16,13 @@ const DAYS = {
       { label: "Deep squat hold 30 seg",         timer: 30  },
     ],
     exercises: [
-    { id:"bench_press",   name:"Press de Banca",           sets:4, reps:"6-8",    weight:42.5, rest:150, note:"Solo si la muñeca está cómoda y estable",     next:"45kg x 6-8",         w4:"45kg x 8" },
-    { id:"pullups",       name:"Pull Ups Asistidas",        sets:4, reps:"6-10",     weight:25,   rest:120, note:"25kg asistencia",                     next:"4x8", w4:"4x10", isAssist:true },
-    { id:"cable_row",     name:"Remo Sentado",             sets:4, reps:"8-12",   weight:45,   rest:90,  note:"Agarre neutro si resulta más cómodo",         next:"50kg",               w4:"55kg" },
-    { id:"incline_db1",   name:"Incline DB Press",         sets:3, reps:"8-10",   weight:32,   rest:90,  note:"Si molesta muñeca cambiar a press sentado",   next:"32kg x 10",          w4:"32kg x 10 + RIR" },
-    { id:"pec_fly1",      name:"Pec Fly",                  sets:3, reps:"10-15",  weight:50,   rest:45,  note:"Recorrido controlado, sin estirar de más",    next:"55kg",               w4:"60kg" },
-    { id:"ez_curl",       name:"Curl EZ",                  sets:3, reps:"10-12",  weight:25,   rest:60,  note:"Mantener 30kg solo si el agarre no molesta",  next:"25kg x 12",          w4:"25kg x 12 + RIR" },
-    { id:"triceps_push",  name:"Tríceps en Polea",         sets:3, reps:"12-15",  weight:60,   rest:60,  note:"Muñeca alineada con el antebrazo",            next:"60kg con 3 RIR",     w4:"60kg" },
+    { id:"bench_press",         sets:4, reps:"6-8",    weight:42.5, rest:150, note:"Solo si la muñeca está cómoda y estable",     next:"45kg x 6-8",         w4:"45kg x 8" },
+    { id:"incline_db_press",    sets:3, reps:"8-10",   weight:32,   rest:90,  note:"Si molesta muñeca cambiar a press sentado",   next:"36kg",               w4:"36kg x 10" },
+    { id:"assisted_pullup",     sets:4, reps:"6-10",   weight:15,   rest:120, note:"subir a 20kg asistencia si es necesario",     next:"4x8",                w4:"4x10", isAssist:true },
+    { id:"seated_cable_row",    sets:4, reps:"8-12",   weight:50,   rest:90,  note:"Agarre neutro si resulta más cómodo",         next:"50kg x 10",          w4:"50kg x 12" },    
+    { id:"pec_fly",             sets:3, reps:"10-15",  weight:50,   rest:45,  note:"Recorrido controlado, sin estirar de más",    next:"55kg x 10",          w4:"55kg x 12" },
+    { id:"ez_curl",             sets:3, reps:"10-12",  weight:30,   rest:60,  note:"Mantener 30kg solo si el agarre no molesta",  next:"30kg x 10",          w4:"30kg x 12" },
+    { id:"triceps_pushdown",    sets:3, reps:"12-15",  weight:60,   rest:60,  note:"Muñeca alineada con el antebrazo",            next:"60kg con 3 RIR",     w4:"60kg" },
   ]},
   2: { name: "Hombros, Piernas y Glúteos",
     warmup: [
@@ -31,14 +31,14 @@ const DAYS = {
       { label: "Shoulder mobility" },
     ],
     exercises: [
-    { id:"shoulder_press",name:"Press Hombros Máquina",   sets:3, reps:"8-12",     weight:25, rest:120, note:"Agarre cómodo, sin tensión en muñeca",     next:"25kg x 8",              w4:"25kg x 12" },
-    { id:"lateral_raise", name:"Elevación Lateral",       sets:3, reps:"12-20",    weight:16,  rest:45, note:"Máquina o variante que no moleste",        next:"16kg x 15",             w4:"16kg x 20" },
-    { id:"rear_delt",     name:"Pájaros / Deltoides Post",sets:3, reps:"12-20",    weight:18,  rest:45,  note:"Controlar la bajada",                     next:"20kg",                  w4:"20kg x 15-20" },
-    { id:"hack_squat",    name:"Hack Squat 45°",          sets:3, reps:"10-12",    weight:40, rest:90,  note:"Empezar con carga claramente controlable", next:"40kg x 12",             w4:"40kg x 12 + RIR" },
-    { id:"glute_kickback",name:"Glute Kickback",          sets:3, reps:"12-20",    weight:35, rest:45,  note:"Sin arquear la zona lumbar",               next:"35kg x 12",             w4:"35kg x 12 + RIR" },
-    { id:"abductor",      name:"Abductor Machine",        sets:3, reps:"15-25",    weight:45, rest:45,  note:"Pausa breve al abrir",                     next:"45kg x 20",             w4:"45kg x 25" },
-    { id:"leg_curl",      name:"Curl Femoral",            sets:3, reps:"15-20",    weight:30, rest:60,  note:"Mantenimiento de isquiotibiales",          next:"30kg x 15-20",          w4:"35kg" },
-    { id:"calf_raise",    name:"Standing Calf Raise",     sets:3, reps:"15",       weight:45, rest:45,                                                   next:"50kg",                  w4:"55kg" },
+    { id:"shoulder_press",      sets:3, reps:"8-12",     weight:30, rest:120, note:"Agarre cómodo, sin tensión en muñeca",     next:"30kg x 8",              w4:"30kg x 12" },
+    { id:"lateral_raise_machine",sets:3, reps:"12-20",    weight:36, rest:45, note:"Máquina o variante que no moleste",         next:"36kg x 15",             w4:"36kg x 20" },
+    { id:"rear_delt_fly",       sets:3, reps:"12-20",    weight:18, rest:45,  note:"Controlar la bajada",                      next:"20kg",                  w4:"20kg x 15-20" },
+    { id:"hack_squat",          sets:3, reps:"10-12",    weight:40, rest:90,  note:"Empezar con carga claramente controlable", next:"40kg x 12",             w4:"40kg x 12 + RIR" },
+    { id:"glute_kickback",      sets:3, reps:"12-20",    weight:35, rest:45,  note:"Sin arquear la zona lumbar",               next:"35kg x 12",             w4:"35kg x 12 + RIR" },
+    { id:"hip_abductor",        sets:3, reps:"15-25",    weight:45, rest:45,  note:"Pausa breve al abrir",                     next:"45kg x 20",             w4:"45kg x 25" },
+    { id:"leg_curl",            sets:3, reps:"15-20",    weight:30, rest:60,  note:"Mantenimiento de isquiotibiales",          next:"30kg x 15-20",          w4:"35kg" },
+    { id:"calf_raise",          sets:3, reps:"15",       weight:45, rest:45,                                                   next:"50kg",                  w4:"55kg" },
   ]},
   3: { name: "Pecho, Espalda y Brazos",
     warmup: [
@@ -49,17 +49,233 @@ const DAYS = {
       { label: "Hanging bar 20-30 seg",           timer: 25  },
     ],
     exercises: [
-    { id:"incline_db3",   name:"Incline Press Bench",     sets:4, reps:"10-12",   weight:30, rest:120, note:"Pendiente de la muñeca",                    next:"30kg x 12",         w4:"30kg x 12 + RIR" },
-    { id:"lat_pulldown",  name:"Lat Pulldown",            sets:3, reps:"10",      weight:50, rest:75,  note:"Agarre neutro si no provoca tensión",       next:"50kg x 12",         w4:"55kg" },      
-    { id:"remo_uni",      name:"Remo Unilateral",         sets:4, reps:"8-10",    weight:25, rest:75,  note:"Partir de los 25kg registrados",            next:"25kg x 10",         w4:"30kg" },
-    { id:"fly_inv",       name:"Fly Invertido",           sets:3, reps:"10-15",   weight:35, rest:52,  note:"35kg solo si controlas el recorrido",       next:"35kg x 12",         w4:"40kg" },
-    { id:"pec_fly2",      name:"Pec Fly",                 sets:3, reps:"10-15",   weight:50, rest:45,  note:"Recorrido controlado, sin estirar de más",  next:"55kg",              w4:"60kg" },
-    { id:"bicep_curl",    name:"3-Way DB Curl",           sets:3, reps:"10-15",   weight:18, rest:60,  note:"Sin balanceo y sin tensión de muñeca",      next:"18kg x 10",         w4:"18kg x 12" },
-    { id:"triceps_push3", name:"Tríceps en Polea",        sets:3, reps:"12-15",   weight:60, rest:60,  note:"Muñeca alineada con el antebrazo",          next:"60kg con 3 RIR",    w4:"60kg" },
+    { id:"incline_db_press",    sets:4, reps:"10-12",   weight:30, rest:120, note:"Pendiente de la muñeca",                    next:"30kg x 12",         w4:"30kg x 12 + RIR" },
+    { id:"lat_pulldown",        sets:3, reps:"10",      weight:55, rest:75,  note:"Agarre neutro si no provoca tensión",       next:"55kg x 12",         w4:"55kg x 12 + RIR" },      
+    { id:"one_arm_db_row",      sets:4, reps:"8-10",    weight:25, rest:75,  note:"Partir de los 25kg registrados",            next:"25kg x 10",         w4:"30kg" },
+    { id:"reverse_fly",         sets:3, reps:"10-15",   weight:35, rest:52,  note:"35kg solo si controlas el recorrido",       next:"35kg x 12",         w4:"40kg" },
+    { id:"pec_fly",             sets:3, reps:"10-15",   weight:50, rest:45,  note:"Recorrido controlado, sin estirar de más",  next:"55kg",              w4:"55kg x 12" },
+    { id:"three_way_curl",      sets:3, reps:"10-15",   weight:18, rest:60,  note:"Sin balanceo y sin tensión de muñeca",      next:"18kg x 10",         w4:"18kg x 12" },
+    { id:"triceps_pushdown",    sets:3, reps:"12-15",   weight:65, rest:60,  note:"Muñeca alineada con el antebrazo",          next:"65kg x 12",         w4:"65kg x 15" },
   ]}
 };
 
-const ALL_EX = Object.values(DAYS).flatMap(d => d.exercises);
+// ===== Exercise catalog: stable IDs, English display names, equipment =====
+const EQUIPMENT = { machine:"Máquina", dumbbell:"Mancuernas", cable:"Polea", barbell:"Barra" };
+const EXERCISES = {
+  bench_press:           { name:"Bench Press",              equipment:"barbell" },
+  incline_db_press:      { name:"Incline DB Press",         equipment:"dumbbell" },
+  assisted_pullup:       { name:"Assisted Pull-Up",         equipment:"machine", isAssist:true },
+  seated_cable_row:      { name:"Seated Cable Row",         equipment:"cable" },
+  pec_fly:               { name:"Pec Fly",                  equipment:"machine" },
+  ez_curl:               { name:"EZ Bar Curl",              equipment:"barbell" },
+  triceps_pushdown:      { name:"Triceps Pushdown",         equipment:"cable" },
+  shoulder_press:        { name:"Seated Shoulder Press",    equipment:"machine" },
+  lateral_raise_db:      { name:"Lateral Raise (dumbbell)", equipment:"dumbbell" },
+  lateral_raise_machine: { name:"Lateral Raise (machine)",  equipment:"machine" },
+  rear_delt_fly:         { name:"Rear Delt Fly",            equipment:"dumbbell" },
+  hack_squat:            { name:"Hack Squat",               equipment:"machine" },
+  glute_kickback:        { name:"Glute Kickback",           equipment:"machine" },
+  hip_abductor:          { name:"Hip Abductor",             equipment:"machine" },
+  leg_curl:              { name:"Leg Curl",                 equipment:"machine" },
+  calf_raise:            { name:"Standing Calf Raise",      equipment:"machine" },
+  lat_pulldown:          { name:"Lat Pulldown",             equipment:"cable" },
+  one_arm_db_row:        { name:"One-Arm DB Row",           equipment:"dumbbell", oneArm:true },
+  reverse_fly:           { name:"Reverse Fly",              equipment:"machine" },
+  three_way_curl:        { name:"3-Way DB Curl",            equipment:"dumbbell" },
+  hammer_curl:           { name:"Hammer Curl",              equipment:"dumbbell" },
+  incline_db_curl:       { name:"Incline DB Curl",          equipment:"dumbbell" },
+  chest_press_machine:   { name:"Chest Press",              equipment:"machine" },
+  leg_press:             { name:"Leg Press",                equipment:"machine" },
+  assisted_dips:         { name:"Assisted Dips",            equipment:"machine", isAssist:true },
+};
+// Names shown in the routine come from the catalog
+Object.values(DAYS).forEach(d => d.exercises.forEach(e => { e.name = EXERCISES[e.id].name; }));
+const ROUTINE_IDS = new Set(Object.values(DAYS).flatMap(d => d.exercises.map(e => e.id)));
+const routineDef = id => Object.values(DAYS).flatMap(d => d.exercises).find(e => e.id === id);
+
+// ===== One-time data migration (schema 1 -> 2) =====
+export const SCHEMA = 2;
+export const BACKUP_KEY = "gym-backup-before-migration-v2";
+const DB_SWITCH = new Date(2026, 8, 1).getTime();   // ~1 Sept 2026: dumbbells logged as total from here on
+const norm = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/°/g,"").toLowerCase().replace(/\s+/g," ").trim();
+// Old names (Spanish/English duplicates) -> catalog ID. "@lateral" is split by weight.
+export const NAME_MAP = {
+  "bench press":"bench_press", "press de banca":"bench_press",
+  "incline db press":"incline_db_press", "incline bench (mancuernas)":"incline_db_press", "incline press bench":"incline_db_press",
+  "pull ups asistidas":"assisted_pullup",
+  "remo sentado":"seated_cable_row",
+  "pec fly":"pec_fly", "fly pecho":"pec_fly",
+  "bar ez curl":"ez_curl", "curl ez":"ez_curl",
+  "triceps pushdown":"triceps_pushdown", "triceps en polea":"triceps_pushdown",
+  "seated db shoulder press":"shoulder_press", "press hombros maquina":"shoulder_press",
+  "lateral raises":"@lateral", "elevacion lateral":"lateral_raise_machine",
+  "rear delt fly":"rear_delt_fly", "pajaros / deltoides post":"rear_delt_fly",
+  "hack squat":"hack_squat", "hack squat 45":"hack_squat",
+  "glute kickback":"glute_kickback", "abductor machine":"hip_abductor",
+  "leg curl":"leg_curl", "curl femoral":"leg_curl",
+  "standing calf raise":"calf_raise", "leg press":"leg_press",
+  "hammer curl":"hammer_curl", "curl 3 tiempos":"three_way_curl", "3-way db curl":"three_way_curl",
+  "incline db curl":"incline_db_curl", "chest press machine":"chest_press_machine",
+  "lat pulldown":"lat_pulldown", "remo unilateral":"one_arm_db_row",
+  "fly invertido":"reverse_fly", "dips asistidos":"assisted_dips",
+};
+const OLD_ID_MAP = {
+  incline_db1:"incline_db_press", incline_db3:"incline_db_press", pullups:"assisted_pullup", cable_row:"seated_cable_row",
+  pec_fly1:"pec_fly", pec_fly2:"pec_fly", triceps_push:"triceps_pushdown", triceps_push3:"triceps_pushdown",
+  lateral_raise:"@lateral", rear_delt:"rear_delt_fly", abductor:"hip_abductor", remo_uni:"one_arm_db_row",
+  fly_inv:"reverse_fly", bicep_curl:"three_way_curl",
+};
+// Logged with one dumbbell's weight before the switch (besides catalog dumbbell moves)
+const DB_SOURCE_NAMES = new Set(["seated db shoulder press"]);
+const MONTHS_ES = { ene:0, feb:1, mar:2, abr:3, may:4, jun:5, jul:6, ago:7, sep:8, sept:8, oct:9, nov:10, dic:11 };
+
+const median = a => { const b=[...a].sort((x,y)=>x-y); if(!b.length) return null; const m=b.length>>1; return b.length%2?b[m]:(b[m-1]+b[m])/2; };
+const mode   = a => { const c={}; a.forEach(v=>c[v]=(c[v]||0)+1); return a.length ? +Object.entries(c).sort((x,y)=>y[1]-x[1])[0][0] : null; };
+const round1 = n => Math.round(n*10)/10;
+const toNum  = v => (v===""||v==null||isNaN(+v)) ? null : +v;
+
+// Dates: keep valid ISO; parse "18 may" style (no year) as 2026
+export function toISO(d, time) {
+  if (d == null || d === "") return null;
+  const t = new Date(d);
+  if (typeof d !== "string" || (!isNaN(t) && /\d{4}/.test(d))) return isNaN(t) ? null : t.toISOString();
+  const m = norm(d).match(/^(\d{1,2})\s+([a-z]+)\.?(?:\s+(\d{4}))?$/);
+  if (!m || MONTHS_ES[m[2]] == null) return null;
+  const [hh, mm] = (time || "12:00").split(":").map(Number);
+  return new Date(+(m[3]||2026), MONTHS_ES[m[2]], +m[1], hh||0, mm||0).toISOString();
+}
+
+export function migrateSessions(oldSessions) {
+  const report = { sessions:0, sets:0, renamed:{}, deletedRows:[], zeroFilledFromSameDay:0, zeroNotRecorded:[], doubled:0, rirNotRecorded:0, durationUnknown:[], unknownNames:[] };
+  const review = [];
+  const usedIds = new Set();
+  const zeroLogs = [];
+
+  // Pass 1: normalize structure, names -> IDs, dates, RIR, durations, zero weights
+  const sessions = (oldSessions||[]).map((s, si) => {
+    let id = s.id ?? Date.now()+si; while (usedIds.has(id)) id++; usedIds.add(id);
+    const date = toISO(s.date, s.startTime) || new Date().toISOString();
+    let endTime = toISO(s.endTime);
+    let duration = toNum(s.duration);
+    if (duration == null && endTime) duration = Math.round((new Date(endTime)-new Date(date))/1000);
+    const exercises = [];
+    (s.exercises||[]).forEach(e => {
+      const src = e.name || e.id || "";
+      let exId = NAME_MAP[norm(e.name)] || OLD_ID_MAP[e.id] || (EXERCISES[e.id] ? e.id : null);
+      let sets = (e.sets||[]).map(st => ({
+        weight: toNum(st.weight), reps: toNum(st.reps) ?? 0,
+        rir: toNum(st.rir),
+        skipped: null,            // old flag was unreliable (always "no"): unknown
+      }));
+      // junk row: 0 kg x <=1 rep
+      sets = sets.filter(st => {
+        const junk = (st.weight===0 || st.weight==null) && st.reps <= 1;
+        if (junk) report.deletedRows.push(`${date.slice(0,10)} ${src}: ${st.weight??0} kg × ${st.reps}`);
+        return !junk;
+      });
+      if (!sets.length) return;
+      if (exId === "@lateral") {
+        const m = median(sets.map(x=>x.weight).filter(w=>w>0));
+        exId = m != null && m <= 12 ? "lateral_raise_db" : "lateral_raise_machine";
+      }
+      if (!exId) {
+        exId = "custom_" + norm(src).replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"");
+        if (!report.unknownNames.includes(src)) report.unknownNames.push(src);
+      }
+      report.renamed[src] = exId;
+      const isAssist = EXERCISES[exId]?.isAssist;
+      // zero weights: fill from previous set of the same exercise that day; whole exercise at 0 -> not recorded
+      if (!isAssist) {
+        const nz = sets.filter(x=>x.weight>0);
+        if (!nz.length) { sets.forEach(x => x.weight = null); zeroLogs.push([id, exercises.length]); }
+        else sets.forEach((x,i) => {
+          if (x.weight === 0 || x.weight == null) {
+            const prev = [...sets.slice(0,i)].reverse().find(y=>y.weight>0) || sets.slice(i+1).find(y=>y.weight>0);
+            x.weight = prev.weight; report.zeroFilledFromSameDay++;
+          }
+        });
+      }
+      sets.forEach(x => { if (x.rir == null) report.rirNotRecorded++; });
+      report.sets += sets.length;
+      const log = { id:exId, srcName:src, sets };
+      if (e.note) log.note = e.note;
+      exercises.push(log);
+    });
+    const out = { ...s, id, date, endTime, duration, durationUnknown: !!s.durationUnknown, day:+s.day||s.day, exercises };
+    delete out.startTime;
+    // Re-entered sessions (data loss) show a fake ~2 min duration
+    if (exercises.length && duration != null && duration < 300) {
+      out.duration = null; out.endTime = null; out.durationUnknown = true;
+      report.durationUnknown.push(date.slice(0,10));
+    }
+    return out;
+  }).sort((a,b) => new Date(a.date) - new Date(b.date));
+  report.sessions = sessions.length;
+
+  // Pass 2: dumbbell weights -> total of both dumbbells
+  const isDbLog = log => { const c = EXERCISES[log.id]; return (c?.equipment==="dumbbell" && !c.oneArm) || DB_SOURCE_NAMES.has(norm(log.srcName)); };
+  const refs = {};
+  sessions.forEach(s => { if (new Date(s.date) >= DB_SWITCH) s.exercises.forEach(l => {
+    (refs[l.id] ||= []).push(...l.sets.map(x=>x.weight).filter(w=>w>0));
+  }); });
+  Object.keys(refs).forEach(k => refs[k] = median(refs[k]));
+  sessions.forEach(s => s.exercises.forEach((log, xi) => {
+    if (!isDbLog(log)) return;
+    const ws = log.sets.map(x=>x.weight).filter(w=>w>0);
+    if (!ws.length) return;
+    const w = median(ws), ref = refs[log.id] ?? null, pre = new Date(s.date) < DB_SWITCH;
+    const orig = log.sets.map(x=>x.weight);
+    const base = { id:`${s.id}:${xi}:db`, kind:"dumbbell", sessionId:s.id, exIndex:xi, exId:log.id, date:s.date, orig, ref, resolved:false };
+    if (pre) {
+      let factor = 2, reason = "noref";
+      if (ref) {
+        const dKeep = Math.abs(Math.log(w/ref)), dDouble = Math.abs(Math.log(2*w/ref));
+        factor = dDouble < dKeep ? 2 : 1;
+        const ratio = w*factor/ref;
+        reason = Math.abs(dKeep-dDouble) < 0.35 ? "borderline" : (ratio > 1.6 || ratio < 0.45) ? "unusual" : null;
+      }
+      if (factor === 2) { log.sets.forEach(x => { if (x.weight != null) x.weight = round1(x.weight*2); }); report.doubled += log.sets.length; }
+      if (reason) review.push({ ...base, reason, factor, options:[1,2] });
+    } else if (ref && (w/ref > 1.35 || w/ref < 0.7)) {
+      review.push({ ...base, reason:"unusual", factor:1, options: w/ref > 1 ? [1,0.5] : [1,2] });
+    }
+  }));
+
+  // Pass 3: exercises logged entirely at 0 kg -> "not recorded", suggestion from the previous session
+  zeroLogs.forEach(([sid, xi]) => {
+    const si = sessions.findIndex(s=>s.id===sid), log = sessions[si].exercises[xi];
+    let suggest = null;
+    for (let j=si-1; j>=0 && suggest==null; j--) {
+      const p = sessions[j].exercises.find(l=>l.id===log.id && l.sets.some(x=>x.weight>0));
+      if (p) suggest = mode(p.sets.map(x=>x.weight).filter(w=>w>0));
+    }
+    report.zeroNotRecorded.push(`${sessions[si].date.slice(0,10)} ${log.srcName}`);
+    review.push({ id:`${sid}:${xi}:zero`, kind:"zero", sessionId:sid, exIndex:xi, exId:log.id, date:sessions[si].date, nSets:log.sets.length, suggest, choice:null, resolved:false });
+  });
+
+  review.sort((a,b) => a.exId.localeCompare(b.exId) || new Date(a.date)-new Date(b.date));
+  return { sessions, review, report };
+}
+
+// Apply a review choice. Returns new sessions array (unchanged if the entry no longer matches).
+export function applyReview(sessions, item, choice) {
+  return sessions.map(s => {
+    if (s.id !== item.sessionId) return s;
+    const log = s.exercises[item.exIndex];
+    if (!log || log.id !== item.exId) return s;
+    let sets;
+    if (item.kind === "dumbbell") {
+      if (log.sets.length !== item.orig.length) return s;
+      sets = log.sets.map((x,i) => ({ ...x, weight: item.orig[i]==null ? null : round1(item.orig[i]*choice) }));
+    } else {
+      sets = log.sets.map(x => ({ ...x, weight: choice }));
+    }
+    const exercises = [...s.exercises]; exercises[item.exIndex] = { ...log, sets };
+    return { ...s, exercises };
+  });
+}
+
+const maxWeight = sets => { const w = (sets||[]).map(s=>s.weight).filter(w=>w!=null); return w.length ? Math.max(...w) : null; };
 
 const METRICS = [
   { id:"peso",        label:"Peso",        unit:"kg", icon:"⚖️" },
@@ -74,7 +290,8 @@ const METRICS = [
 
 const fmtTime = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 const fmtDate = iso => new Date(iso).toLocaleDateString("es-ES",{day:"numeric",month:"short"});
-const fmtDur  = s => s>=3600?`${Math.floor(s/3600)}h ${Math.floor((s%3600)/60)}min`:`${Math.floor(s/60)}min`;
+const fmtDateY = iso => new Date(iso).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"});
+const fmtDur  = s => s==null?"duración desconocida":s>=3600?`${Math.floor(s/3600)}h ${Math.floor((s%3600)/60)}min`:`${Math.floor(s/60)}min`;
 const fmtHour = iso => new Date(iso).toLocaleTimeString("es-ES",{hour:"2-digit",minute:"2-digit"});
 
 const C = {
@@ -113,10 +330,8 @@ export default function GymTracker() {
   const [sessLogs,    setSessLogs]    = useState([]);
   const [inputW,      setInputW]      = useState("");
   const [inputR,      setInputR]      = useState("");
-  const [resting,     setResting]     = useState(false);
-  const [restLeft,    setRestLeft]    = useState(0);
-  const [restTotal,   setRestTotal]   = useState(0);
-  const [skipped,     setSkipped]     = useState(false);
+  const [rest,        setRest]        = useState(null);  
+  const [lastRest,    setLastRest]    = useState(null);  
   const [wStart,      setWStart]      = useState(null);
   const [done,        setDone]        = useState(null);
   const [selEx,       setSelEx]       = useState("bench_press");
@@ -128,38 +343,99 @@ export default function GymTracker() {
   const [metricForm,  setMetricForm]  = useState({});
   const [selMetric,   setSelMetric]   = useState("peso");
   const [winW,        setWinW]        = useState(window.innerWidth);
-  const [manDay,      setManDay]      = useState(1);
-  const [manDate,     setManDate]     = useState(new Date().toISOString().slice(0,10));
-  const [manStart,    setManStart]    = useState("09:00");
-  const [manEnd,      setManEnd]      = useState("10:00");
-  const [manSets,     setManSets]     = useState({});
-  const [manExpEx,    setManExpEx]    = useState(null);
   const [currentRIR,  setCurrentRIR]  = useState(null);
   const [exNote,      setExNote]      = useState("");
   const [progAlerts,  setProgAlerts]  = useState({});
   const [quickWt,     setQuickWt]     = useState(false);
   const [quickWtVal,  setQuickWtVal]  = useState("");
-  const timer    = useRef(null);
+  const [review,      setReview]      = useState([]);
+  const [exOverrides, setExOverrides] = useState({});
+  const [draft,       setDraft]       = useState(null);  
+  const [draftErr,    setDraftErr]    = useState("");
+  const [loaded,      setLoaded]      = useState(false);
+  const [painAny,     setPainAny]     = useState(null);   
+  const [painWhere,   setPainWhere]   = useState("");
+  const [painLevel,   setPainLevel]   = useState(null);
+  const [prFlash,     setPrFlash]     = useState(null);  
+  const [backupSnooze, setBackupSnooze] = useState(() => +localStorage.getItem("gym-backup-snooze") || 0);
+  const [lastExport,  setLastExport]  = useState(() => +localStorage.getItem("gym-last-export") || 0);
   const wuTimer  = useRef(null);
   const tickRef  = useRef(null);
+  const importRef = useRef(null);
   const [tick, setTick] = useState(0);
 
+  // Load + one-time migration
   useEffect(() => {
-    try { const r = localStorage.getItem("gym"); if(r) setSessions(JSON.parse(r)); } catch(e){}
-    try { const r = localStorage.getItem("gym-metrics"); if(r) setBodyMetrics(JSON.parse(r)); } catch(e){}
+    let sess = [], schema = 1;
+    try { const r = localStorage.getItem("gym"); if (r) sess = JSON.parse(r); } catch(e){}
+    try { const r = localStorage.getItem("gym-metrics"); if (r) setBodyMetrics(JSON.parse(r)); } catch(e){}
+    try { schema = +localStorage.getItem("gym-schema") || 1; } catch(e){}
+    let rev = [];
+    try { rev = JSON.parse(localStorage.getItem("gym-review") || "[]"); } catch(e){}
+    try { setExOverrides(JSON.parse(localStorage.getItem("gym-exercises") || "{}")); } catch(e){}
+    if (schema < SCHEMA) {
+      try {
+        if (!localStorage.getItem(BACKUP_KEY))
+          localStorage.setItem(BACKUP_KEY, JSON.stringify({ at:new Date().toISOString(), gym:localStorage.getItem("gym"), metrics:localStorage.getItem("gym-metrics") }));
+        const r = migrateSessions(sess);
+        sess = r.sessions; rev = r.review;
+        localStorage.setItem("gym", JSON.stringify(sess));
+        localStorage.setItem("gym-review", JSON.stringify(rev));
+        localStorage.setItem("gym-migration-report", JSON.stringify(r.report));
+        localStorage.setItem("gym-schema", String(SCHEMA));
+      } catch(e) { console.error("Migration failed, data left untouched", e); }
+    }
+    setSessions(sess); setReview(rev);
+    // Resume an unfinished workout
+    try {
+      const a = JSON.parse(localStorage.getItem("gym-active") || "null");
+      if (a && a.wDay) {
+        setWDay(a.wDay); setWStart(a.wStart); setSessLogs(a.sessLogs||[]); setActiveExId(a.activeExId||null);
+        setSetIdx(a.setIdx||0); setCurSets(a.curSets||[]); setInputW(a.inputW||""); setRest(a.rest||null);
+        setLastRest(a.lastRest||null); setWuChecked(new Set(a.wuChecked||[])); setExNote(a.exNote||"");
+        setCurrentRIR(a.currentRIR ?? null);
+        tickRef.current = setInterval(() => setTick(n => n+1), 1000);
+        setView("workout");
+      }
+    } catch(e){}
+    setLoaded(true);
     const onResize = () => setWinW(window.innerWidth);
+    const onVis = () => setTick(n => n+1);   
     window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
+    document.addEventListener("visibilitychange", onVis);
+    window.addEventListener("focus", onVis);
+    return () => { window.removeEventListener("resize", onResize); document.removeEventListener("visibilitychange", onVis); window.removeEventListener("focus", onVis); clearInterval(tickRef.current); };
   }, []);
+
+  // Persist the in-progress workout
+  useEffect(() => {
+    if (!loaded) return;
+    try {
+      if (view === "workout" && wDay)
+        localStorage.setItem("gym-active", JSON.stringify({ wDay, wStart, sessLogs, activeExId, setIdx, curSets, inputW, rest, lastRest, wuChecked:[...wuChecked], exNote, currentRIR }));
+    } catch(e){}
+  }, [loaded, view, wDay, wStart, sessLogs, activeExId, setIdx, curSets, inputW, rest, lastRest, wuChecked, exNote, currentRIR]);
+  const clearActive = () => { try { localStorage.removeItem("gym-active"); } catch(e){} };
 
   const save        = s => { setSessions(s);    try { localStorage.setItem("gym",         JSON.stringify(s)); } catch(e){} };
   const saveMetrics = m => { setBodyMetrics(m); try { localStorage.setItem("gym-metrics", JSON.stringify(m)); } catch(e){} };
+  const saveReview  = r => { setReview(r);      try { localStorage.setItem("gym-review",  JSON.stringify(r)); } catch(e){} };
+  const saveOverrides = o => { setExOverrides(o); try { localStorage.setItem("gym-exercises", JSON.stringify(o)); } catch(e){} };
+
+  const exMeta  = id => ({ name:id, ...(EXERCISES[id]||{}), ...(exOverrides[id]||{}) });
+  const exName  = (id, fallback) => EXERCISES[id]?.name || exOverrides[id]?.name || fallback || id;
+  const eqChip  = id => { const eq = exMeta(id).equipment; return eq ? (
+    <span style={{fontSize:10,color:C.muted,border:`1px solid ${C.border}`,borderRadius:5,padding:"0 6px",marginLeft:6,fontWeight:500,verticalAlign:"middle",whiteSpace:"nowrap"}}>{EQUIPMENT[eq]}</span>
+  ) : null; };
+  const rirLabel = r => r!=null ? ` RIR${r}` : " · RIR no registrado";
 
   const lastW = (day, id, def) => {
-    const ds = sessions.filter(s=>s.day===day);
-    if (!ds.length) return String(def);
-    const ex = ds[ds.length-1].exercises?.find(e=>e.id===id);
-    return ex?.sets?.[0] ? String(ex.sets[0].weight) : String(def);
+    const has = s => s.exercises?.some(e=>e.id===id && maxWeight(e.sets)!=null);
+    const ds = sessions.filter(s=>s.day===day && has(s));
+    const src = ds.length ? ds : sessions.filter(has);
+    if (!src.length) return String(def);
+    const w = src[src.length-1].exercises.find(e=>e.id===id).sets.find(s=>s.weight!=null)?.weight;
+    return w!=null ? String(w) : String(def);
   };
 
   const startWorkout = day => {
@@ -171,7 +447,7 @@ export default function GymTracker() {
   const beginWorkout = () => {
     setSessLogs([]); setActiveExId(null);
     setWStart(Date.now());
-    setResting(false); setSkipped(false);
+    setRest(null); setLastRest(null);
     if (wuTimer.current) clearInterval(wuTimer.current);
     if (tickRef.current) clearInterval(tickRef.current);
     tickRef.current = setInterval(() => setTick(n => n+1), 1000);
@@ -182,36 +458,45 @@ export default function GymTracker() {
     const ex = DAYS[wDay].exercises.find(e=>e.id===id);
     setActiveExId(id); setSetIdx(0); setCurSets([]);
     setInputW(lastW(wDay, id, ex.weight)); setInputR("");
-    setResting(false); setSkipped(false);
+    setRest(null); setLastRest(null);
     setCurrentRIR(null); setExNote("");
+    setPainAny(null); setPainWhere(""); setPainLevel(null); setPrFlash(null);
   };
 
   const skipExercise = () => {
-    clearInterval(timer.current);
     setActiveExId(null); setSetIdx(0); setCurSets([]);
-    setResting(false);
+    setRest(null); setLastRest(null);
   };
 
   const finishSession = (logs) => {
     clearInterval(tickRef.current);
     const endTime = new Date().toISOString();
     const warmupLog = DAYS[wDay].warmup.map((item,i) => ({ label:item.label, done:wuChecked.has(i) }));
-    const sess = { id:Date.now(), date:new Date(wStart).toISOString(), endTime, day:wDay, duration:Math.round((Date.now()-wStart)/1000), warmup:warmupLog, exercises:logs };
+    const sess = { id:Date.now(), date:new Date(wStart).toISOString(), endTime, day:wDay, duration:Math.round((Date.now()-wStart)/1000), durationUnknown:false, warmup:warmupLog, exercises:logs };
     save([...sessions, sess]);
+    clearActive(); setRest(null);
     setDone(sess); setView("done");
   };
 
   const startRest = secs => {
-    if(timer.current) clearInterval(timer.current);
-    setResting(true); setRestLeft(secs); setRestTotal(secs);
-    timer.current = setInterval(() => {
-      setRestLeft(p => { if(p<=1){ clearInterval(timer.current); setResting(false); return 0; } return p-1; });
-    }, 1000);
+    const now = Date.now();
+    setRest({ startAt:now, endAt:now+secs*1000, planned:secs });
   };
-
-  const skipRest = () => { clearInterval(timer.current); setResting(false); setSkipped(true); };
-  const doneRest = () => { clearInterval(timer.current); setResting(false); };
-  const addRestTime = secs => { setRestLeft(p=>p+secs); setRestTotal(p=>p+secs); };
+  const endRest = ended => {
+    if (!rest) return;
+    const planned = rest.planned;
+    const actual  = Math.round(((ended==="auto" ? rest.endAt : Math.min(Date.now(), rest.endAt)) - rest.startAt)/1000);
+    setLastRest({ planned, actual, ended });
+    setRest(null);
+  };
+  const restLeft = rest ? Math.max(0, Math.ceil((rest.endAt - Date.now())/1000)) : 0;
+  useEffect(() => {
+    if (rest && Date.now() >= rest.endAt) {
+      endRest("auto");
+      try { navigator.vibrate?.([200,100,200]); } catch(e){}
+    }
+  }, [tick, rest]);
+  const addRestTime = secs => setRest(r => r && ({ ...r, endAt:r.endAt+secs*1000, planned:r.planned+secs }));
 
   const checkProgression = (exId, sets) => {
     const exDef = DAYS[wDay]?.exercises.find(e=>e.id===exId);
@@ -226,24 +511,71 @@ export default function GymTracker() {
     }
     return exDef.next;
   };
+  
+  // ----- PRs: heaviest weight, most reps at that weight or heavier, best estimated 1RM (Epley) -----
+  const e1rm = s => s.weight!=null && s.reps ? s.weight*(1+s.reps/30) : 0;
+  const findPRs = (exId, set, earlier) => {
+    const past = [...sessions.flatMap(s => (s.exercises||[]).filter(e=>e.id===exId).flatMap(e=>e.sets)), ...earlier].filter(s=>s.weight!=null);
+    if (!past.length || set.weight==null) return [];          // first time doing it: no PR noise
+    const assist = exMeta(exId).isAssist;                    // assisted: less weight = stronger
+    const prs = [];
+    const bestW = assist ? Math.min(...past.map(s=>s.weight)) : Math.max(...past.map(s=>s.weight));
+    if (assist ? set.weight < bestW : set.weight > bestW) prs.push(assist ? "menos asistencia" : "peso");
+    const harder = past.filter(s => assist ? s.weight <= set.weight : s.weight >= set.weight);
+    if (harder.length && set.reps > Math.max(...harder.map(s=>s.reps))) prs.push("reps");
+    if (!assist && e1rm(set) > Math.max(...past.map(e1rm))) prs.push("1RM est.");
+    return prs;
+  };
+
+  // ----- Next-weight suggestion from last time's reps + RIR -----
+  const weightStep = id => exMeta(id).equipment==="barbell" ? 2.5 : exMeta(id).equipment==="dumbbell" ? 2 : 5;
+  const suggestNext = (day, id) => {
+    const def = DAYS[day]?.exercises.find(e=>e.id===id); if (!def) return null;
+    const nums = (def.reps.match(/\d+/g)||[]).map(Number); const lo = nums[0], top = nums[nums.length-1];
+    const has = s => s.exercises?.some(e=>e.id===id && maxWeight(e.sets)!=null);
+    const same = sessions.filter(s=>s.day===day && has(s)), pool = same.length ? same : sessions.filter(has);
+    if (!pool.length || !top) return null;
+    const all = pool[pool.length-1].exercises.find(e=>e.id===id && maxWeight(e.sets)!=null).sets.filter(s=>s.weight!=null);
+    const cnt = {}; all.forEach(s => cnt[s.weight] = (cnt[s.weight]||0)+1);
+    const w = Math.max(...all.map(s=>s.weight).filter(x => cnt[x]===Math.max(...Object.values(cnt))));   // working weight = most used
+    const sets = all.filter(s=>s.weight===w);
+    if (sets.some(s=>s.rir==null)) return { text:"La última vez faltó el RIR, así que no hay sugerencia." };
+    const step = weightStep(id), assist = exMeta(id).isAssist;
+    const up = assist ? Math.max(0, w-step) : w+step, down = assist ? w+step : Math.max(0, w-step);
+    const minRIR = Math.min(...sets.map(s=>s.rir)), avgRIR = sets.reduce((a,s)=>a+s.rir,0)/sets.length;
+    const allTop = sets.every(s=>s.reps>=top), belowLo = sets.filter(s=>s.reps<lo).length;
+    if (allTop && minRIR>=1) return { weight:up, text:`Todas las series a ${top} reps con RIR ≥1 → ${up} kg.` };
+    if (avgRIR>=3)          return { weight:up, text:`RIR medio ${avgRIR.toFixed(1)}, te sobró margen → ${up} kg.` };
+    if (belowLo > sets.length/2 && minRIR===0) return { weight:down, text:`La mayoría por debajo de ${lo} reps y al fallo → ${down} kg.` };
+    if (allTop)             return { weight:w, text:`Llegaste a ${top} reps pero al fallo → repite ${w} kg buscando RIR 1.` };
+    return { weight:w, text:`Mantén ${w} kg y suma reps hasta ${top}.` };
+  };
 
   const submitSet = () => {
-    const w = parseFloat(inputW)||0, r = parseInt(inputR)||0;
-    if (!r) return;
+    const w = parseFloat(inputW), r = parseInt(inputR)||0;
+    if (!r || currentRIR==null || isNaN(w)) return;
+    if (setIdx+1 >= DAYS[wDay].exercises.find(e=>e.id===activeExId).sets && (painAny==null || (painAny && painLevel==null))) return;
     const ex = DAYS[wDay].exercises.find(e=>e.id===activeExId);
-    const newSet = { weight:w, reps:r, skipped, rir:currentRIR };
-    setSkipped(false); setCurrentRIR(null);
+    const restInfo = setIdx===0 ? null : lastRest;
+    const newSet = { weight:w, reps:r, rir:currentRIR,
+      skipped: restInfo ? (restInfo.ended!=="auto" && restInfo.actual < restInfo.planned*0.8) : (setIdx===0 ? false : null),
+      ...(restInfo ? { rest:restInfo } : {}) };
+    const prs = findPRs(ex.id, newSet, curSets);
+    if (prs.length) { newSet.pr = prs; setPrFlash(`🏆 PR de ${prs.join(" + ")} en ${ex.name}: ${w} kg × ${r}`); }    
+    setCurrentRIR(null); setLastRest(null);
     const updSets = [...curSets, newSet];
     const lastSet = setIdx+1 >= ex.sets;
     if (lastSet) {
       const alert = checkProgression(ex.id, updSets);
       if (alert) setProgAlerts(p=>({...p, [ex.id]: alert}));
-      const exLog = { id:ex.id, name:ex.name, sets:updSets, note:exNote.trim()||undefined };
+      const exLog = { id:ex.id, sets:updSets, note:exNote.trim()||undefined,
+        pain: painAny ? { any:true, where:painWhere.trim()||undefined, level:painLevel } : { any:false } };
+      setPainAny(null); setPainWhere(""); setPainLevel(null);
       const updLogs = [...sessLogs, exLog];
       setSessLogs(updLogs);
       setActiveExId(null); setSetIdx(0); setCurSets([]);
       setExNote("");
-      clearInterval(timer.current); setResting(false);
+      setRest(null);
     } else {
       setCurSets(updSets); setSetIdx(setIdx+1);
       setInputW(String(w)); setInputR("");
@@ -252,11 +584,100 @@ export default function GymTracker() {
   };
 
   const progressData = id => sessions
-    .filter(s=>s.exercises?.some(e=>e.id===id))
+    .filter(s=>s.exercises?.some(e=>e.id===id && maxWeight(e.sets)!=null))
     .map(s => {
-      const ex = s.exercises.find(e=>e.id===id);
-      return { date:fmtDate(s.date), weight:Math.max(...ex.sets.map(s=>s.weight)) };
+      const w = Math.max(...s.exercises.filter(e=>e.id===id).map(e=>maxWeight(e.sets) ?? -Infinity));
+      return { date:fmtDate(s.date), weight:w };
     });
+
+  // ----- Session editor helpers (edit past sessions + manual entry) -----
+  const pad = n => String(n).padStart(2,"0");
+  const localDate = iso => { const d=new Date(iso); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; };
+  const localHM   = iso => { const d=new Date(iso); return `${pad(d.getHours())}:${pad(d.getMinutes())}`; };
+  const emptySet  = () => ({ weight:"", reps:"", rir:"" });
+  const routineDraftExercises = day => DAYS[day].exercises.map(e => ({ id:e.id, note:"", sets:[emptySet()] }));
+  const openEditor = s => {
+    setDraftErr("");
+    setDraft({
+      id:s.id, isNew:false, day:s.day, date:localDate(s.date), start:localHM(s.date),
+      end: s.endTime && !s.durationUnknown ? localHM(s.endTime) : "",
+      exercises: (s.exercises||[]).map(e => ({ id:e.id, srcName:e.srcName, note:e.note||"", pain:e.pain, sets:e.sets.map(x => ({ ...x, weight:x.weight??"", reps:x.reps??"", rir:x.rir??"" })) })),
+    });
+    setView("edit");
+  };
+  const openManual = () => {
+    setDraftErr("");
+    const now = new Date();
+    setDraft({ id:null, isNew:true, day:1, date:localDate(now.toISOString()), start:"09:00", end:"10:00", exercises:routineDraftExercises(1) });
+    setView("edit");
+  };
+  const saveDraft = () => {
+    const d = draft;
+    if (!d.date || !d.start) { setDraftErr("Falta la fecha o la hora de inicio."); return; }
+    const start = new Date(`${d.date}T${d.start}:00`);
+    let end = d.end ? new Date(`${d.date}T${d.end}:00`) : null;
+    if (end && end < start) end = new Date(end.getTime()+864e5);  
+    const exercises = d.exercises.map(e => ({
+      ...e,
+      note: e.note?.trim() || undefined,
+      sets: e.sets.filter(x => x.reps!=="" && +x.reps>0).map(x => ({
+        ...x, weight: x.weight==="" ? null : +x.weight, reps:+x.reps, rir: x.rir==="" ? null : +x.rir,
+        skipped: x.skipped ?? null,
+      })),
+    })).filter(e => e.sets.length);
+    if (!exercises.length) { setDraftErr("Añade al menos una serie con repeticiones."); return; }
+    if (d.isNew && exercises.some(e => e.sets.some(x => x.rir==null))) { setDraftErr("Indica el RIR de cada serie."); return; }
+    exercises.forEach(e => { if (!e.srcName) delete e.srcName; });
+    const base = d.isNew ? { id:Date.now(), warmup:[], manual:true } : sessions.find(s=>s.id===d.id);
+    const sess = { ...base, day:d.day, date:start.toISOString(), endTime: end ? end.toISOString() : null,
+      duration: end ? Math.round((end-start)/1000) : null, durationUnknown: !end, exercises };
+    const next = (d.isNew ? [...sessions, sess] : sessions.map(s => s.id===d.id ? sess : s))
+      .sort((a,b) => new Date(a.date)-new Date(b.date));
+    save(next);
+    if (!d.isNew) saveReview(review.map(it => it.sessionId===d.id && !it.resolved ? { ...it, resolved:true, stale:true } : it));
+    setDraft(null); setView(d.isNew ? "home" : "history");
+  };
+  const deleteSession = id => {
+    if (!window.confirm("¿Borrar esta sesión? No se puede deshacer (salvo con una copia exportada).")) return;
+    save(sessions.filter(s=>s.id!==id));
+    saveReview(review.filter(it=>it.sessionId!==id));
+    setDraft(null); setView("history");
+  };
+
+  // ----- Backup / export / import -----
+  const download = (blob, name) => { const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click(); };
+  const exportJSON = () => {
+    download(new Blob([JSON.stringify({ app:"gym-tracker", schema:SCHEMA, exportedAt:new Date().toISOString(), sessions, metrics:bodyMetrics, exercises:exOverrides, review }, null, 1)], {type:"application/json"}), `gym-backup-${localDate(new Date().toISOString())}.json`);
+    const t = Date.now(); setLastExport(t); try { localStorage.setItem("gym-last-export", String(t)); } catch(e){}
+  };
+  const importJSON = async file => {
+    try {
+      const data = JSON.parse(await file.text());
+      const incoming = Array.isArray(data) ? data : data.sessions;
+      if (!Array.isArray(incoming)) throw new Error("formato");
+      if (!window.confirm(`¿Reemplazar los datos actuales por ${incoming.length} sesiones del archivo? Se guarda una copia de los datos actuales.`)) return;
+      localStorage.setItem("gym-backup-before-import", JSON.stringify({ at:new Date().toISOString(), gym:localStorage.getItem("gym"), metrics:localStorage.getItem("gym-metrics"), review:localStorage.getItem("gym-review") }));
+      if ((data.schema||1) < SCHEMA) { const r = migrateSessions(incoming); save(r.sessions); saveReview(r.review); }
+      else { save(incoming); saveReview(data.review||[]); }
+      if (data.metrics) saveMetrics(data.metrics);
+      if (data.exercises) saveOverrides(data.exercises);
+      window.alert("Datos importados.");
+    } catch(e) { window.alert("No se pudo importar el archivo: " + e.message); }
+  };
+  const exportCSV = () => {
+    const rows=[["Fecha","Hora inicio","Hora fin","Día","Ejercicio","Equipo","Serie","Peso (kg, total)","Reps","RIR","Descanso saltado","Descanso (s)","Nota"]];
+    sessions.forEach(s=>{ s.exercises?.forEach(ex=>{ ex.sets.forEach((set,i)=>{ rows.push([
+      localDate(s.date), fmtHour(s.date), s.endTime&&!s.durationUnknown?fmtHour(s.endTime):"", `Día ${s.day}`, exName(ex.id, ex.srcName),
+      EQUIPMENT[exMeta(ex.id).equipment]||"", i+1, set.weight??"no registrado", set.reps, set.rir??"no registrado",
+      set.skipped==null?"desconocido":set.skipped?"sí":"no", set.rest?.actual??"", i===0?(ex.note||""):""]); }); }); });
+    const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
+    download(new Blob(["﻿"+csv],{type:"text/csv"}), "gym-tracker.csv");
+  };
+  const pendingReview = review.filter(it=>!it.resolved).length;
+
+  const daysSinceExport = lastExport ? Math.floor((Date.now()-lastExport)/864e5) : null;
+  const needBackup = sessions.length > 0 && Date.now() > backupSnooze && (daysSinceExport==null || daysSinceExport >= 7);
+  const snoozeBackup = () => { const t = Date.now()+3*864e5; setBackupSnooze(t); try { localStorage.setItem("gym-backup-snooze", String(t)); } catch(e){} };
 
   const ex    = (wDay && activeExId) ? DAYS[wDay].exercises.find(e=>e.id===activeExId) : null;
   const total = wDay ? DAYS[wDay].exercises.length : 0;
@@ -394,6 +815,19 @@ export default function GymTracker() {
           <div style={{display:"grid", gridTemplateColumns: mob?"1fr":"1fr 340px", gap:32, alignItems:"start"}}>
             {/* Left: days */}
             <div>
+              {needBackup && (
+                <div style={{...card2,marginBottom:14,border:`1px solid ${C.orange}66`,fontSize:13,display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+                  <span style={{flex:1}}>💾 {daysSinceExport==null ? "Aún no has descargado ninguna copia de seguridad." : `Última copia hace ${daysSinceExport} días.`}</span>
+                  <button onClick={exportJSON} style={{...{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"6px 12px",color:C.text,cursor:"pointer",fontSize:12,fontFamily:FONT},background:C.orange,color:"#fff",border:"none"}}>Descargar copia</button>
+                  <button onClick={snoozeBackup} style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"6px 12px",color:C.text,cursor:"pointer",fontSize:12,fontFamily:FONT}}>Más tarde</button>
+                </div>
+              )}            
+              {pendingReview > 0 && (
+                <div onClick={()=>setView("review")}
+                  style={{...card2,marginBottom:14,cursor:"pointer",border:`1px solid ${C.yellow}66`,color:C.yellow,fontSize:13}}>
+                  ⚠ {pendingReview} registros antiguos para revisar (peso de mancuernas / 0 kg) →
+                </div>
+              )}
               <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Empezar entrenamiento</div>
               {[1,2,3].map(day => {
                 const ds = sessions.filter(s=>s.day===day), last = ds[ds.length-1];
@@ -428,7 +862,7 @@ export default function GymTracker() {
                   ))}
                 </div>
               )}
-              <div onClick={()=>{ setManDay(1); setManDate(new Date().toISOString().slice(0,10)); setManSets({}); setManExpEx(null); setView("manual"); }}
+              <div onClick={openManual}
                 style={{marginTop:12,padding:"10px 16px",background:"none",border:`1px dashed ${C.border}`,borderRadius:10,cursor:"pointer",textAlign:"center",fontSize:13,color:C.muted}}
                 onMouseOver={e=>e.currentTarget.style.borderColor=C.orange}
                 onMouseOut={e=>e.currentTarget.style.borderColor=C.border}>
@@ -507,7 +941,7 @@ export default function GymTracker() {
       return phoneWrap(
         <div style={{fontFamily:FONT,background:C.bg,color:C.text,padding:"16px"}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
-            <button onClick={()=>{ if(window.confirm("¿Abandonar la sesión?")){ clearInterval(timer.current); clearInterval(tickRef.current); setView("home"); }}}
+            <button onClick={()=>{ if(window.confirm("¿Abandonar la sesión?")){ clearInterval(tickRef.current); setRest(null); clearActive(); setView("home"); }}}
               style={{background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:13,fontFamily:FONT}}>
               ✕ Salir
             </button>
@@ -525,7 +959,9 @@ export default function GymTracker() {
           </div>
 
           <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Elige ejercicio</div>
-
+          
+          {prFlash && <div style={{background:C.yellow+"22",border:`1px solid ${C.yellow}55`,borderRadius:8,padding:"8px 12px",marginBottom:12,fontSize:13,color:C.yellowHi}}>{prFlash}</div>}
+          
           {Object.entries(progAlerts).length > 0 && (
             <div style={{marginBottom:12}}>
               {Object.entries(progAlerts).map(([id,next]) => (
@@ -539,7 +975,7 @@ export default function GymTracker() {
           {allExercises.map(exercise => {
             const done = completedIds.has(exercise.id);
             const log = sessLogs.find(l=>l.id===exercise.id);
-            const maxW = log ? Math.max(...log.sets.map(s=>s.weight)) : null;
+            const maxW = log ? maxWeight(log.sets) : null;
             return (
               <div key={exercise.id} onClick={()=>!done && selectExercise(exercise.id)}
                 style={{...card, marginBottom:8, cursor:done?"default":"pointer",
@@ -557,7 +993,7 @@ export default function GymTracker() {
                       display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,fontWeight:700,color:"#000"
                     }}>{done?"✓":""}</div>
                     <div>
-                      <div style={{fontSize:14,fontWeight:500,textDecoration:done?"line-through":"none",color:done?C.muted:C.text}}>{exercise.name}</div>
+                      <div style={{fontSize:14,fontWeight:500,textDecoration:done?"line-through":"none",color:done?C.muted:C.text}}>{exercise.name}{eqChip(exercise.id)}</div>
                       <div style={{fontSize:12,color:C.muted}}>{exercise.sets} series × {exercise.reps}</div>
                     </div>
                   </div>
@@ -583,8 +1019,9 @@ export default function GymTracker() {
     // -- ACTIVE EXERCISE --
     if (ex) {
       const R=44, Circ=2*Math.PI*R;
-      const dashOff = restTotal>0 ? Circ*(1-restLeft/restTotal) : 0;
-      const ok = inputW && inputR;
+      const dashOff = rest ? Circ*(1-restLeft/rest.planned) : 0;
+      const painOk = setIdx+1 < ex.sets || painAny===false || (painAny===true && painLevel!=null);
+      const ok = inputW!=="" && inputR && currentRIR!=null && painOk;
       return phoneWrap(
         <div style={{fontFamily:FONT,background:C.bg,color:C.text,padding:"16px"}}>
           <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:12}}>
@@ -600,7 +1037,7 @@ export default function GymTracker() {
             <div style={{height:"100%",width:`${(completedIds.size/total)*100}%`,background:C.orange,transition:"width 0.4s ease",borderRadius:2}}/>
           </div>
 
-          {resting && (
+          {rest && (
             <div style={{...card,textAlign:"center",padding:"28px 0",marginBottom:14}}>
               <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:12}}>Descanso</div>
               <svg width={100} height={100} style={{display:"block",margin:"0 auto 14px"}}>
@@ -611,7 +1048,7 @@ export default function GymTracker() {
                   style={{transition:"stroke-dashoffset 1s linear"}}/>
                 <text x={50} y={56} textAnchor="middle" fill={C.text} fontSize={20} fontWeight={700} fontFamily="monospace">{fmtTime(restLeft)}</text>
               </svg>
-              <div style={{fontSize:13,color:C.muted,marginBottom:10}}>Serie {setIdx+1} de {ex.sets}</div>
+              <div style={{fontSize:13,color:C.muted,marginBottom:10}}>Siguiente: serie {setIdx+1} de {ex.sets} · termina {fmtHour(new Date(rest.endAt).toISOString())}</div>
               <div style={{display:"flex",gap:8,justifyContent:"center",marginBottom:10}}>
                 {[30,60].map(s => (
                   <button key={s} onClick={()=>addRestTime(s)}
@@ -621,11 +1058,11 @@ export default function GymTracker() {
                 ))}
               </div>
               <div style={{display:"flex",gap:8,justifyContent:"center"}}>
-                <button onClick={doneRest}
+                <button onClick={()=>endRest("done")}
                   style={{background:C.greenDim,border:`1px solid ${C.green}44`,color:C.green,borderRadius:8,padding:"6px 16px",cursor:"pointer",fontSize:13,fontFamily:FONT,fontWeight:600}}>
                   ✓ Ya descansé
                 </button>
-                <button onClick={skipRest}
+                <button onClick={()=>endRest("skip")}
                   style={{background:C.surface2,border:`1px solid ${C.border}`,color:C.muted,borderRadius:8,padding:"6px 16px",cursor:"pointer",fontSize:13,fontFamily:FONT}}>
                   Saltar
                 </button>
@@ -634,7 +1071,7 @@ export default function GymTracker() {
           )}
 
           <div style={{...card,marginBottom:10}}>
-            <div style={{fontSize:20,fontWeight:700,marginBottom:6}}>{ex.name}</div>
+            <div style={{fontSize:20,fontWeight:700,marginBottom:6}}>{ex.name}{eqChip(ex.id)}</div>
             <div style={{display:"flex",flexWrap:"wrap",gap:"4px 16px",fontSize:13,color:C.muted,marginBottom:ex.note?8:0}}>
               <span>🎯 {ex.sets} series × {ex.reps}</span>
               <span>⏱ {fmtTime(ex.rest)} descanso</span>
@@ -644,6 +1081,12 @@ export default function GymTracker() {
               <span style={{color:C.muted}}>Prox: <span style={{color:C.green,fontWeight:600}}>{ex.next}</span></span>
               <span style={{color:C.muted}}>4 sem: <span style={{color:C.yellow,fontWeight:600}}>{ex.w4}</span></span>
             </div>
+            {(() => { const sg = suggestNext(wDay, ex.id); if (!sg) return null; return (
+              <div style={{fontSize:12,color:C.accentHi,background:C.accentDim+"66",borderRadius:8,padding:"6px 10px",margin:"6px 0",display:"flex",justifyContent:"space-between",alignItems:"center",gap:8}}>
+                <span>💡 {sg.text}</span>
+                {sg.weight!=null && setIdx===0 && String(sg.weight)!==inputW &&
+                  <button onClick={()=>setInputW(String(sg.weight))} style={{...{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"6px 12px",color:C.text,cursor:"pointer",fontSize:12,fontFamily:FONT},padding:"3px 10px"}}>Usar</button>}
+              </div>); })()}            
             {(() => {
               const prev = sessions.filter(s=>s.day===wDay && s.exercises?.some(e=>e.id===activeExId));
               if (!prev.length) return null;
@@ -655,7 +1098,7 @@ export default function GymTracker() {
                   <div style={{display:"flex",flexWrap:"wrap",gap:5}}>
                     {prevEx.sets.map((s,i) => (
                       <span key={i} style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:6,padding:"2px 9px",fontSize:12,fontFamily:"monospace",color:C.muted}}>
-                        {s.weight}×{s.reps}{s.rir!=null?` RIR${s.rir}`:""}
+                        {s.weight??"—"}×{s.reps}{rirLabel(s.rir)}
                       </span>
                     ))}
                     {prevEx.note && <span style={{fontSize:11,color:C.yellow,alignSelf:"center"}}>"{prevEx.note}"</span>}
@@ -679,7 +1122,7 @@ export default function GymTracker() {
               ))}
             </div>
           </div>
-
+          {prFlash && <div style={{background:C.yellow+"22",border:`1px solid ${C.yellow}55`,borderRadius:8,padding:"8px 12px",marginBottom:10,fontSize:13,color:C.yellowHi}}>{prFlash}</div>}
           {curSets.length > 0 && (
             <div style={{...card2,marginBottom:10}}>
               <div style={{fontSize:11,color:C.muted,letterSpacing:2,textTransform:"uppercase",marginBottom:8}}>Series completadas</div>
@@ -689,13 +1132,14 @@ export default function GymTracker() {
                   <span style={{fontFamily:"monospace",fontSize:15,fontWeight:600}}>
                     {s.weight}<span style={{fontSize:12,color:C.muted}}>kg</span> × {s.reps}<span style={{fontSize:12,color:C.muted}}>r</span>
                   </span>
-                  {s.skipped ? <span style={{fontSize:11,color:C.red}}>desc. saltado</span> : <span style={{color:C.green,fontSize:14}}>✓</span>}
+                  <span style={{fontSize:12,color:C.muted,fontFamily:"monospace"}}>RIR{s.rir}{s.pr?" 🏆":""}</span>
+                  {s.skipped ? <span style={{fontSize:11,color:C.red}}>desc. corto{s.rest?` ${fmtTime(s.rest.actual)}`:""}</span> : <span style={{color:C.green,fontSize:14}}>✓</span>}
                 </div>
               ))}
             </div>
           )}
 
-          {!resting && (
+          {!rest && (
             <div style={{...card,border:`1px solid ${C.orange}55`}}>
               <div style={{fontSize:12,color:C.orange,fontWeight:700,letterSpacing:2,textTransform:"uppercase",marginBottom:14}}>
                 Serie {setIdx+1} de {ex.sets}
@@ -716,7 +1160,33 @@ export default function GymTracker() {
                     style={{width:"100%",background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"10px",color:C.text,fontSize:14,fontFamily:FONT,outline:"none",boxSizing:"border-box"}}/>
                 </div>
               )}
-              {skipped && <div style={{fontSize:12,color:C.red,background:C.redDim,borderRadius:6,padding:"5px 10px",marginBottom:10}}>⚠ Descanso saltado — anótalo</div>}
+              {setIdx+1 === ex.sets && (
+                <div style={{marginBottom:12}}>
+                  <div style={{fontSize:11,color:C.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>¿Algún dolor en este ejercicio?</div>
+                  <div style={{display:"flex",gap:8,marginBottom:painAny?8:0}}>
+                    {[[false,"No"],[true,"Sí"]].map(([v,l]) => (
+                      <button key={l} onClick={()=>{ setPainAny(v); if(!v){ setPainWhere(""); setPainLevel(null); } }}
+                        style={{flex:1,padding:"8px 0",background:painAny===v?(v?C.red:C.green):C.surface2,border:`1px solid ${painAny===v?(v?C.red:C.green):C.border}`,borderRadius:8,color:painAny===v?"#fff":C.muted,fontFamily:FONT,fontWeight:600,cursor:"pointer"}}>{l}</button>
+                    ))}
+                  </div>
+                  {painAny && (
+                    <>
+                      <input type="text" value={painWhere} onChange={e=>setPainWhere(e.target.value)} placeholder="¿Dónde? (muñeca izquierda, hombro…)"
+                        style={{width:"100%",background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"10px",color:C.text,fontSize:14,fontFamily:FONT,outline:"none",boxSizing:"border-box",marginBottom:8}}/>
+                      <div style={{fontSize:11,color:C.muted,marginBottom:4}}>¿Cuánto? (1 = leve, 10 = muy fuerte)</div>
+                      <div style={{display:"grid",gridTemplateColumns:"repeat(10,1fr)",gap:4}}>
+                        {[1,2,3,4,5,6,7,8,9,10].map(n => (
+                          <button key={n} onClick={()=>setPainLevel(n)}
+                            style={{padding:"6px 0",background:painLevel===n?C.red:C.surface2,border:`1px solid ${painLevel===n?C.red:C.border}`,borderRadius:6,color:painLevel===n?"#fff":C.muted,fontFamily:"monospace",fontWeight:700,cursor:"pointer"}}>{n}</button>
+                        ))}
+                      </div>
+                    </>
+                  )}
+                </div>
+              )}              
+              {lastRest && lastRest.ended!=="auto" && lastRest.actual < lastRest.planned*0.8 &&
+                <div style={{fontSize:12,color:C.red,background:C.redDim,borderRadius:6,padding:"5px 10px",marginBottom:10}}>⚠ Descanso corto: {fmtTime(lastRest.actual)} de {fmtTime(lastRest.planned)}</div>}
+              {currentRIR==null && inputR && <div style={{fontSize:12,color:C.yellow,marginBottom:10}}>Elige el RIR para guardar la serie</div>}
               <button onClick={submitSet} disabled={!ok}
                 style={{width:"100%",background:ok?C.orange:C.surface2,border:"none",borderRadius:10,padding:"14px",color:ok?"#fff":C.muted,fontFamily:FONT,fontWeight:700,fontSize:15,cursor:ok?"pointer":"not-allowed",transition:"all 0.15s",marginBottom:8}}>
                 {setIdx+1<ex.sets ? "Completar serie →" : "Fin ejercicio ✓"}
@@ -746,17 +1216,19 @@ export default function GymTracker() {
         </div>
         <div style={{...card,textAlign:"left",marginBottom:24}}>
           {done.exercises.map((ex,i) => {
-            const maxW = Math.max(...ex.sets.map(s=>s.weight));
+            const maxW = maxWeight(ex.sets);
             const totalR = ex.sets.reduce((a,s)=>a+s.reps,0);
             const allGood = ex.sets.every(s=>!s.skipped);
             return (
               <div key={i} style={{display:"flex",justifyContent:"space-between",alignItems:"center",padding:"10px 0",borderBottom:i<done.exercises.length-1?`1px solid ${C.border}`:"none"}}>
                 <div>
-                  <div style={{fontSize:14}}>{ex.name}</div>
+                  <div style={{fontSize:14}}>{exName(ex.id, ex.srcName)}{eqChip(ex.id)}</div>
                   <div style={{fontSize:12,color:C.muted}}>{ex.sets.length} series · {totalR} reps totales</div>
+                  {ex.sets.some(s=>s.pr) && <div style={{fontSize:12,color:C.yellow}}>🏆 PR: {[...new Set(ex.sets.flatMap(s=>s.pr||[]))].join(", ")}</div>}
+                  {ex.pain?.any && <div style={{fontSize:12,color:C.red}}>🩹 Dolor {ex.pain.level}/10{ex.pain.where?` · ${ex.pain.where}`:""}</div>}                  
                 </div>
                 <div style={{display:"flex",alignItems:"center",gap:8}}>
-                  <span style={{fontFamily:"monospace",fontSize:17,fontWeight:700}}>{maxW}<span style={{fontSize:12,color:C.muted}}>kg</span></span>
+                  <span style={{fontFamily:"monospace",fontSize:17,fontWeight:700}}>{maxW??"—"}<span style={{fontSize:12,color:C.muted}}>kg</span></span>
                   {allGood && <span style={{color:C.green,fontSize:14}} title="Descansos respetados">✓</span>}
                 </div>
               </div>
@@ -774,23 +1246,20 @@ export default function GymTracker() {
   // === HISTORY ===
   if (view === "history") {
     const sorted = [...sessions].reverse();
+    const hBtn = {background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"6px 12px",color:C.muted,cursor:"pointer",fontSize:12,fontFamily:FONT};
     return (
       <div style={{fontFamily:FONT,background:C.bg,color:C.text,minHeight:"100vh"}}>
         {desktopNav}
         <div style={iW}>
-        <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:24}}>
+        <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:24,flexWrap:"wrap"}}>
           <button onClick={()=>setView("home")} style={{background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:mob?20:0,fontFamily:FONT,display:mob?"block":"none"}}>←</button>
           <div style={{fontSize:22,fontWeight:700,flex:1}}>Historial</div>
-          {sessions.length > 0 && (
-            <button onClick={()=>{
-              const rows=[["Fecha","Hora inicio","Hora fin","Día","Ejercicio","Serie","Peso (kg)","Reps","RIR","Descanso saltado","Nota"]];
-              sessions.forEach(s=>{ s.exercises?.forEach(ex=>{ ex.sets.forEach((set,i)=>{ rows.push([fmtDate(s.date),s.date?fmtHour(s.date):"",s.endTime?fmtHour(s.endTime):"",`Día ${s.day}`,ex.name,i+1,set.weight,set.reps,set.rir??"",set.skipped?"sí":"no",i===0?(ex.note||""):""]); }); }); });
-              const csv=rows.map(r=>r.map(v=>`"${String(v).replace(/"/g,'""')}"`).join(",")).join("\n");
-              const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download="gym-tracker.csv"; a.click();
-            }} style={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"6px 14px",color:C.muted,cursor:"pointer",fontSize:12,fontFamily:FONT}}>
-              ⬇ CSV
-            </button>
-          )}
+          {pendingReview > 0 && <button onClick={()=>setView("review")} style={{...hBtn,color:C.yellow,borderColor:C.yellow+"66"}}>⚠ Revisar ({pendingReview})</button>}
+          {sessions.length > 0 && <button onClick={exportCSV} style={hBtn}>⬇ CSV</button>}
+          <button onClick={exportJSON} style={hBtn} title="Copia completa para guardar o mover a otro dispositivo">⬇ Copia JSON</button>
+          <button onClick={()=>importRef.current?.click()} style={hBtn}>⬆ Importar JSON</button>
+          <input ref={importRef} type="file" accept="application/json,.json" style={{display:"none"}}
+            onChange={e=>{ const f=e.target.files?.[0]; if(f) importJSON(f); e.target.value=""; }}/>
         </div>
         <div style={{display:"grid", gridTemplateColumns: mob?"1fr":"1fr 1fr", gap:12}}>
         {sorted.length===0
@@ -802,12 +1271,12 @@ export default function GymTracker() {
                 <div style={{display:"flex",alignItems:"center",gap:10}}>
                   <span style={{background:C.orangeDim,color:C.orange,borderRadius:6,padding:"1px 8px",fontSize:12,fontWeight:600}}>DÍA {s.day}</span>
                   <div>
-                    <div style={{fontSize:14}}>{fmtDate(s.date)}</div>
-                    <div style={{fontSize:11,color:C.muted}}>{fmtHour(s.date)}{s.endTime ? ` → ${fmtHour(s.endTime)}` : ""}</div>
+                    <div style={{fontSize:14}}>{fmtDateY(s.date)}</div>
+                    <div style={{fontSize:11,color:C.muted}}>{fmtHour(s.date)}{s.endTime && !s.durationUnknown ? ` → ${fmtHour(s.endTime)}` : ""}</div>
                   </div>
                 </div>
                 <div style={{display:"flex",alignItems:"center",gap:10}}>
-                  <span style={{fontSize:12,color:C.muted}}>{fmtDur(s.duration)}</span>
+                  <span style={{fontSize:12,color:s.durationUnknown?C.yellow:C.muted}}>{fmtDur(s.durationUnknown?null:s.duration)}</span>
                   <span style={{color:C.muted}}>{expanded===s.id?"▲":"▼"}</span>
                 </div>
               </div>
@@ -826,27 +1295,33 @@ export default function GymTracker() {
                     </div>
                   )}
                   {s.exercises?.map((ex,i) => {
-                    const maxW = Math.max(...ex.sets.map(s=>s.weight));
+                    const maxW = maxWeight(ex.sets);
                     return (
                       <div key={i} style={{marginBottom:12}}>
-                        <div style={{fontSize:13,fontWeight:600,marginBottom:5}}>{ex.name}</div>
+                        <div style={{fontSize:13,fontWeight:600,marginBottom:5}}>{exName(ex.id, ex.srcName)}{eqChip(ex.id)}</div>
                         <div style={{display:"flex",flexWrap:"wrap",gap:5,alignItems:"center"}}>
                           {ex.sets.map((set,j) => (
-                            <span key={j} style={{
+                            <span key={j} title={set.rest?`Descanso ${fmtTime(set.rest.actual)} de ${fmtTime(set.rest.planned)}`:""} style={{
                               background:set.skipped?C.redDim:C.surface,
                               border:`1px solid ${set.skipped?"#7f1d1d":C.border}`,
                               borderRadius:6,padding:"2px 9px",fontSize:12,fontFamily:"monospace",
                               color:set.skipped?C.red:C.text
                             }}>
-                              {set.weight}×{set.reps}{set.rir!=null?` RIR${set.rir}`:""}
+                              {set.weight??"—"}×{set.reps}{set.rir!=null?` RIR${set.rir}`:<span style={{color:C.muted}}> RIR n/r</span>}{set.pr?" 🏆":""}
                             </span>
                           ))}
-                          <span style={{fontSize:11,color:C.green,fontWeight:600}}>max {maxW}kg</span>
+                          {maxW!=null && <span style={{fontSize:11,color:C.green,fontWeight:600}}>max {maxW}kg</span>}
                         </div>
                         {ex.note && <div style={{fontSize:11,color:C.yellow,marginTop:4}}>💬 {ex.note}</div>}
+                        {ex.pain?.any && <div style={{fontSize:11,color:C.red,marginTop:4}}>🩹 Dolor {ex.pain.level}/10{ex.pain.where?` · ${ex.pain.where}`:""}</div>}
                       </div>
                     );
                   })}
+                  <div style={{fontSize:11,color:C.muted,marginBottom:10}}>“—” = peso no registrado · “RIR n/r” = RIR no registrado</div>
+                  <button onClick={()=>openEditor(s)}
+                    style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"6px 14px",color:C.text,cursor:"pointer",fontSize:13,fontFamily:FONT}}>
+                    ✏️ Editar sesión
+                  </button>
                 </div>
               )}
             </div>
@@ -861,7 +1336,8 @@ export default function GymTracker() {
   // === PROGRESS ===
   if (view === "progress") {
     const data = progressData(selEx);
-    const exInfo = ALL_EX.find(e=>e.id===selEx);
+    const exInfo = { ...routineDef(selEx), ...exMeta(selEx) };
+    const seen = new Set();
     const firstW = data.length ? data[0].weight : null;
     const lastW  = data.length ? data[data.length-1].weight : null;
     const change = firstW && lastW && firstW!==0 ? ((lastW-firstW)/firstW*100).toFixed(1) : null;
@@ -880,10 +1356,23 @@ export default function GymTracker() {
           style={{width:"100%",background:C.surface,border:`1px solid ${C.border}`,borderRadius:10,padding:"11px 14px",color:C.text,fontSize:13,fontFamily:FONT,marginBottom:20,outline:"none",cursor:"pointer",boxSizing:"border-box"}}>
           {Object.entries(DAYS).map(([day,d]) => (
             <optgroup key={day} label={`Día ${day} — ${d.name}`}>
-              {d.exercises.map(e => <option key={e.id} value={e.id}>{e.name}</option>)}
+              {d.exercises.filter(e => !seen.has(e.id) && seen.add(e.id)).map(e => <option key={e.id} value={e.id}>{e.name}</option>)}
             </optgroup>
           ))}
+          <optgroup label="Archivados (fuera de la rutina)">
+            {Object.keys(EXERCISES).filter(id=>!ROUTINE_IDS.has(id)).map(id => <option key={id} value={id}>{EXERCISES[id].name}</option>)}
+          </optgroup>
         </select>
+
+        <div style={{display:"flex",alignItems:"center",gap:8,marginBottom:16,fontSize:13,color:C.muted}}>
+          Equipo:
+          <select value={exInfo.equipment||""} onChange={e=>saveOverrides({ ...exOverrides, [selEx]: { ...(exOverrides[selEx]||{}), equipment:e.target.value||undefined } })}
+            style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"6px 10px",color:C.text,fontSize:13,fontFamily:FONT,outline:"none"}}>
+            <option value="">—</option>
+            {Object.entries(EQUIPMENT).map(([k,v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
+          {!ROUTINE_IDS.has(selEx) && <span style={{color:C.yellow}}>Archivado: no está en la rutina, el historial se conserva.</span>}
+        </div>
 
         {exInfo?.isAssist && (
           <div style={{fontSize:12,color:C.yellow,background:"#422006",borderRadius:8,padding:"6px 12px",marginBottom:14}}>
@@ -911,7 +1400,7 @@ export default function GymTracker() {
                 </LineChart>
               </ResponsiveContainer>
             </div>
-            {exInfo && (
+            {exInfo.next && (
               <div style={{...card2,fontSize:13}}>
                 <span style={{color:C.muted}}>Objetivo próximo: </span><span style={{color:C.green,fontWeight:600}}>{exInfo.next}</span>
                 <span style={{color:C.muted,marginLeft:16}}>4 semanas: </span><span style={{color:C.yellow,fontWeight:600}}>{exInfo.w4}</span>
@@ -966,7 +1455,7 @@ export default function GymTracker() {
       const dow = d.getDay();
       const diff = d.getDate() - dow + (dow===0?-6:1);
       const ws = new Date(new Date(s.date).setDate(diff)).toISOString().slice(0,10);
-      const vol = s.exercises?.reduce((a,ex)=>a+ex.sets.reduce((b,set)=>b+set.weight*set.reps,0),0)||0;
+      const vol = s.exercises?.reduce((a,ex)=>a+ex.sets.reduce((b,set)=>b+(set.weight??0)*set.reps,0),0)||0;
       weekVol[ws] = (weekVol[ws]||0) + vol;
     });
     const volData = Object.entries(weekVol).sort(([a],[b])=>a.localeCompare(b)).slice(-8)
@@ -1164,116 +1653,170 @@ export default function GymTracker() {
     );
   }
 
-  // === MANUAL ENTRY ===
-  if (view === "manual") {
-    const exercises = DAYS[manDay].exercises;
-
-    const addSet = exId => setManSets(p => ({ ...p, [exId]: [...(p[exId]||[]), {weight:"", reps:""}] }));
-    const removeSet = (exId, i) => setManSets(p => ({ ...p, [exId]: p[exId].filter((_,j)=>j!==i) }));
-    const updateSet = (exId, i, field, val) => setManSets(p => {
-      const updated = [...(p[exId]||[])]; updated[i] = {...updated[i], [field]:val};
-      return {...p, [exId]: updated};
-    });
-
-    const saveManual = () => {
-      const startISO = new Date(`${manDate}T${manStart}:00`).toISOString();
-      const endISO   = new Date(`${manDate}T${manEnd}:00`).toISOString();
-      const dur = Math.max(0, Math.round((new Date(endISO)-new Date(startISO))/1000));
-      const exLogs = exercises
-        .filter(ex => manSets[ex.id]?.some(s=>s.reps))
-        .map(ex => ({
-          id: ex.id, name: ex.name,
-          sets: manSets[ex.id].filter(s=>s.reps).map(s=>({ weight:parseFloat(s.weight)||0, reps:parseInt(s.reps)||0, skipped:false }))
-        }));
-      if (!exLogs.length) return;
-      const sess = { id:Date.now(), date:startISO, endTime:endISO, day:manDay, duration:dur, warmup:[], exercises:exLogs, manual:true };
-      save([...sessions, sess]);
-      setView("home");
-    };
-
-    const totalSets = Object.values(manSets).reduce((a,s)=>a+(s?.filter(x=>x.reps).length||0),0);
-
+  // === EDIT / MANUAL ENTRY ===
+  if (view === "edit" && draft) {
+    const d = draft;
+    const upd = patch => setDraft(p => ({ ...p, ...patch }));
+    const updEx = (xi, patch) => setDraft(p => ({ ...p, exercises: p.exercises.map((e,i) => i===xi ? { ...e, ...patch } : e) }));
+    const updSet = (xi, si, field, val) => setDraft(p => ({ ...p, exercises: p.exercises.map((e,i) => i!==xi ? e : { ...e, sets: e.sets.map((x,j) => j===si ? { ...x, [field]:val } : x) }) }));
+    const anyReps = d.exercises.some(e => e.sets.some(x => x.reps!==""));
+    const inp = {background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"8px",color:C.text,fontSize:15,fontFamily:"monospace",textAlign:"center",outline:"none",width:"100%",boxSizing:"border-box"};
+    const lbl = {fontSize:11,color:C.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6};
+    const catalogIds = Object.keys(EXERCISES);
+    const exOptions = (cur) => (
+      <>
+        {!EXERCISES[cur] && <option value={cur}>{exName(cur)}</option>}
+        <optgroup label="Rutina">{catalogIds.filter(id=>ROUTINE_IDS.has(id)).map(id=><option key={id} value={id}>{EXERCISES[id].name}</option>)}</optgroup>
+        <optgroup label="Archivados">{catalogIds.filter(id=>!ROUTINE_IDS.has(id)).map(id=><option key={id} value={id}>{EXERCISES[id].name}</option>)}</optgroup>
+      </>
+    );
     return (
       <div style={{fontFamily:FONT,background:C.bg,color:C.text,minHeight:"100vh"}}>
         {desktopNav}
         <div style={iW}>
           <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:24}}>
-            <button onClick={()=>setView("home")} style={{background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:20,fontFamily:FONT}}>←</button>
-            <div style={{fontSize:22,fontWeight:700}}>Registrar sesión pasada</div>
+            <button onClick={()=>{ setDraft(null); setView(d.isNew?"home":"history"); }} style={{background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:20,fontFamily:FONT}}>←</button>
+            <div style={{fontSize:22,fontWeight:700,flex:1}}>{d.isNew ? "Registrar sesión pasada" : "Editar sesión"}</div>
+            {!d.isNew && <button onClick={()=>deleteSession(d.id)} style={{background:"none",border:`1px solid ${C.red}66`,color:C.red,borderRadius:8,padding:"6px 12px",cursor:"pointer",fontSize:12,fontFamily:FONT}}>Borrar sesión</button>}
           </div>
 
-          {/* Header form */}
           <div style={{...card,marginBottom:16}}>
-            <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:12,marginBottom:12}}>
+            <div style={{display:"grid",gridTemplateColumns:mob?"1fr 1fr":"1fr 1fr 1fr 1fr",gap:12,marginBottom:8}}>
               <div>
-                <div style={{fontSize:11,color:C.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Día</div>
-                <select value={manDay} onChange={e=>{setManDay(+e.target.value); setManSets({});}}
-                  style={{width:"100%",background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"10px",color:C.text,fontSize:14,fontFamily:FONT,outline:"none",boxSizing:"border-box"}}>
-                  {[1,2,3].map(d=><option key={d} value={d}>Día {d}</option>)}
+                <div style={lbl}>Día</div>
+                <select value={d.day} onChange={e=>{ const day=+e.target.value; upd(d.isNew && !anyReps ? { day, exercises:routineDraftExercises(day) } : { day }); }}
+                  style={{...inp,fontFamily:FONT,textAlign:"left"}}>
+                  {[1,2,3].map(n=><option key={n} value={n}>Día {n}</option>)}
                 </select>
               </div>
               <div>
-                <div style={{fontSize:11,color:C.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Inicio</div>
-                <input type="time" value={manStart} onChange={e=>setManStart(e.target.value)}
-                  style={{width:"100%",background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"10px",color:C.text,fontSize:14,fontFamily:"monospace",outline:"none",boxSizing:"border-box"}}/>
+                <div style={lbl}>Fecha</div>
+                <input type="date" value={d.date} onChange={e=>upd({date:e.target.value})} style={{...inp,fontFamily:FONT}}/>
               </div>
               <div>
-                <div style={{fontSize:11,color:C.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Fin</div>
-                <input type="time" value={manEnd} onChange={e=>setManEnd(e.target.value)}
-                  style={{width:"100%",background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"10px",color:C.text,fontSize:14,fontFamily:"monospace",outline:"none",boxSizing:"border-box"}}/>
+                <div style={lbl}>Inicio</div>
+                <input type="time" value={d.start} onChange={e=>upd({start:e.target.value})} style={inp}/>
+              </div>
+              <div>
+                <div style={lbl}>Fin</div>
+                <input type="time" value={d.end} onChange={e=>upd({end:e.target.value})} style={inp}/>
               </div>
             </div>
-            <div>
-              <div style={{fontSize:11,color:C.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6}}>Fecha</div>
-              <input type="date" value={manDate} onChange={e=>setManDate(e.target.value)}
-                style={{width:"100%",background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"10px",color:C.text,fontSize:14,fontFamily:FONT,outline:"none",boxSizing:"border-box"}}/>
+            <div style={{fontSize:12,color:C.muted}}>
+              {d.end && d.start
+                ? (() => { let m = (new Date(`2000-01-01T${d.end}`)-new Date(`2000-01-01T${d.start}`))/60000; if (m<0) m+=1440; return `Duración: ${fmtDur(m*60)}`; })()
+                : "Sin hora de fin → duración desconocida"}
+              {d.end && <span onClick={()=>upd({end:""})} style={{marginLeft:10,textDecoration:"underline",cursor:"pointer"}}>marcar duración desconocida</span>}
             </div>
           </div>
 
-          {/* Exercises */}
           <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Ejercicios</div>
-          {exercises.map(ex => {
-            const sets = manSets[ex.id] || [];
-            const open = manExpEx === ex.id;
-            return (
-              <div key={ex.id} style={{...card,marginBottom:8,padding:0,overflow:"hidden"}}>
-                <div onClick={()=>{ setManExpEx(open?null:ex.id); if(!manSets[ex.id]) addSet(ex.id); }}
-                  style={{padding:"12px 16px",cursor:"pointer",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
-                  <div>
-                    <div style={{fontSize:14,fontWeight:500}}>{ex.name}</div>
-                    <div style={{fontSize:12,color:C.muted}}>{ex.sets} series × {ex.reps} · {ex.weight}kg ref.</div>
-                  </div>
-                  <div style={{display:"flex",alignItems:"center",gap:10}}>
-                    {sets.filter(s=>s.reps).length > 0 && <span style={{fontSize:12,color:C.green,fontWeight:600}}>{sets.filter(s=>s.reps).length} series</span>}
-                    <span style={{color:C.muted}}>{open?"▲":"▼"}</span>
-                  </div>
-                </div>
-                {open && (
-                  <div style={{borderTop:`1px solid ${C.border}`,padding:"12px 16px",background:C.surface2}}>
-                    {sets.map((s,i) => (
-                      <div key={i} style={{display:"grid",gridTemplateColumns:"1fr 1fr 32px",gap:8,marginBottom:8,alignItems:"center"}}>
-                        <input type="number" step="0.5" placeholder={`${ex.weight}kg`} value={s.weight} onChange={e=>updateSet(ex.id,i,"weight",e.target.value)}
-                          style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"8px",color:C.text,fontSize:16,fontFamily:"monospace",textAlign:"center",outline:"none",width:"100%",boxSizing:"border-box"}}/>
-                        <input type="number" placeholder="reps" value={s.reps} onChange={e=>updateSet(ex.id,i,"reps",e.target.value)}
-                          style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"8px",color:C.text,fontSize:16,fontFamily:"monospace",textAlign:"center",outline:"none",width:"100%",boxSizing:"border-box"}}/>
-                        <button onClick={()=>removeSet(ex.id,i)}
-                          style={{background:"none",border:"none",color:C.red,cursor:"pointer",fontSize:18,padding:0,fontFamily:FONT}}>×</button>
-                      </div>
-                    ))}
-                    <button onClick={()=>addSet(ex.id)}
-                      style={{background:"none",border:`1px dashed ${C.border}`,borderRadius:8,padding:"6px",width:"100%",color:C.muted,cursor:"pointer",fontSize:13,fontFamily:FONT}}>
-                      + Añadir serie
-                    </button>
-                  </div>
-                )}
+          {d.exercises.map((e, xi) => (
+            <div key={xi} style={{...card,marginBottom:10}}>
+              <div style={{display:"flex",gap:8,alignItems:"center",marginBottom:10}}>
+                <select value={e.id} onChange={ev=>updEx(xi,{id:ev.target.value, srcName:undefined})} style={{...inp,fontFamily:FONT,textAlign:"left",flex:1}}>
+                  {exOptions(e.id)}
+                </select>
+                {eqChip(e.id)}
+                <button onClick={()=>setDraft(p=>({...p, exercises:p.exercises.filter((_,i)=>i!==xi)}))}
+                  style={{background:"none",border:"none",color:C.red,cursor:"pointer",fontSize:13,fontFamily:FONT,whiteSpace:"nowrap"}}>Quitar</button>
               </div>
-            );
-          })}
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 28px",gap:8,marginBottom:4,fontSize:10,color:C.muted,textTransform:"uppercase",letterSpacing:1}}>
+                <span>Peso kg (total)</span><span>Reps</span><span>RIR</span><span/>
+              </div>
+              {e.sets.map((x, si) => (
+                <div key={si} style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 28px",gap:8,marginBottom:6,alignItems:"center"}}>
+                  <input type="number" step="0.5" placeholder="—" value={x.weight} onChange={ev=>updSet(xi,si,"weight",ev.target.value)} style={inp}/>
+                  <input type="number" placeholder="reps" value={x.reps} onChange={ev=>updSet(xi,si,"reps",ev.target.value)} style={inp}/>
+                  <select value={x.rir} onChange={ev=>updSet(xi,si,"rir",ev.target.value)} style={{...inp,color:x.rir===""?C.muted:C.text}}>
+                    <option value="">{d.isNew ? "elige" : "no registrado"}</option>
+                    {[0,1,2,3,4,5].map(r=><option key={r} value={String(r)}>{r}</option>)}
+                  </select>
+                  <button onClick={()=>updEx(xi,{sets:e.sets.filter((_,j)=>j!==si)})}
+                    style={{background:"none",border:"none",color:C.red,cursor:"pointer",fontSize:18,padding:0,fontFamily:FONT}}>×</button>
+                </div>
+              ))}
+              <div style={{display:"flex",gap:8,marginTop:6}}>
+                <button onClick={()=>{ const last=e.sets[e.sets.length-1]; updEx(xi,{sets:[...e.sets, { weight:last?.weight??"", reps:"", rir:"" }]}); }}
+                  style={{background:"none",border:`1px dashed ${C.border}`,borderRadius:8,padding:"6px",flex:1,color:C.muted,cursor:"pointer",fontSize:13,fontFamily:FONT}}>
+                  + Añadir serie
+                </button>
+              </div>
+              <input type="text" value={e.note} onChange={ev=>updEx(xi,{note:ev.target.value})} placeholder="Nota (opcional)"
+                style={{...inp,fontFamily:FONT,textAlign:"left",fontSize:13,marginTop:8}}/>
+            </div>
+          ))}
+          <select value="" onChange={ev=>{ if(ev.target.value) setDraft(p=>({...p, exercises:[...p.exercises, { id:ev.target.value, note:"", sets:[emptySet()] }]})); }}
+            style={{...inp,fontFamily:FONT,textAlign:"left",color:C.muted,marginBottom:16}}>
+            <option value="">+ Añadir ejercicio…</option>
+            {exOptions("")}
+          </select>
 
-          <button onClick={saveManual} disabled={!totalSets}
-            style={{width:"100%",marginTop:16,background:totalSets?C.orange:C.surface2,border:"none",borderRadius:10,padding:"14px",color:totalSets?"#000":C.muted,fontFamily:FONT,fontWeight:700,fontSize:15,cursor:totalSets?"pointer":"not-allowed"}}>
-            {totalSets ? `Guardar sesión (${totalSets} series)` : "Añade al menos una serie"}
+          {draftErr && <div style={{fontSize:13,color:C.red,background:C.redDim,borderRadius:8,padding:"8px 12px",marginBottom:10}}>{draftErr}</div>}
+          <button onClick={saveDraft}
+            style={{width:"100%",background:C.orange,border:"none",borderRadius:10,padding:"14px",color:"#fff",fontFamily:FONT,fontWeight:700,fontSize:15,cursor:"pointer"}}>
+            Guardar sesión
           </button>
+        </div>
+      </div>
+    );
+  }
+
+  // === REVIEW (doubtful migrated records) ===
+  if (view === "review") {
+    const groups = {};
+    review.forEach(it => (groups[it.exId] ||= []).push(it));
+    const setChoice = (it, choice) => {
+      const next = applyReview(sessions, it, choice);
+      save(next);
+      saveReview(review.map(r => r.id===it.id ? { ...r, ...(it.kind==="zero" ? { choice } : { factor:choice }), resolved:true } : r));
+    };
+    const confirmAll = items => saveReview(review.map(r => items.some(i=>i.id===r.id) ? { ...r, resolved:true } : r));
+    const reasonText = it => it.kind==="zero"
+      ? `Todo a 0 kg (${it.nSets} series). Ahora: peso no registrado.${it.suggest!=null?` Sesión anterior: ${it.suggest} kg.`:""}`
+      : it.reason==="noref" ? `Sin datos desde septiembre para comparar. Anotado ${it.orig.join("/")} kg.`
+      : it.reason==="unusual" ? `Valor inusual frente al nivel actual (~${it.ref} kg). Anotado ${it.orig.join("/")} kg.`
+      : `Dudoso: ¿una mancuerna o ya el total? Anotado ${it.orig.join("/")} kg, nivel actual ~${it.ref} kg.`;
+    const opts = it => it.kind==="zero"
+      ? [[null,"No registrado"], ...(it.suggest!=null ? [[it.suggest,`Usar ${it.suggest} kg`]] : [])]
+      : it.options.map(f => [f, f===1 ? `Dejar ${it.orig[0]} kg` : f===2 ? `Duplicar → ${round1(it.orig[0]*2)} kg` : `Mitad → ${round1(it.orig[0]/2)} kg`]);
+    const cur = it => it.kind==="zero" ? it.choice : it.factor;
+    return (
+      <div style={{fontFamily:FONT,background:C.bg,color:C.text,minHeight:"100vh"}}>
+        {desktopNav}
+        <div style={iW}>
+          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:8}}>
+            <button onClick={()=>setView("home")} style={{background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:20,fontFamily:FONT}}>←</button>
+            <div style={{fontSize:22,fontWeight:700}}>Revisar registros antiguos</div>
+          </div>
+          <div style={{fontSize:13,color:C.muted,marginBottom:20}}>
+            Desde septiembre el peso de mancuernas es el total de las dos. Estos registros antiguos no estaban claros. La opción marcada es la que se aplicó; toca otra para cambiarla. {pendingReview} pendientes.
+          </div>
+          {review.length===0 && <div style={{color:C.muted}}>Nada que revisar.</div>}
+          {Object.entries(groups).map(([exId, items]) => (
+            <div key={exId} style={{...card,marginBottom:14}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+                <div style={{fontSize:15,fontWeight:600}}>{exName(exId)}{eqChip(exId)}</div>
+                {items.some(i=>!i.resolved) && <button onClick={()=>confirmAll(items)} style={{background:C.greenDim,border:`1px solid ${C.green}44`,color:C.green,borderRadius:8,padding:"4px 12px",cursor:"pointer",fontSize:12,fontFamily:FONT}}>✓ Confirmar todo</button>}
+              </div>
+              {items.map(it => (
+                <div key={it.id} style={{borderTop:`1px solid ${C.border}`,padding:"10px 0",opacity:it.resolved?0.6:1}}>
+                  <div style={{fontSize:13,marginBottom:4}}>{fmtDateY(it.date)} {it.resolved && <span style={{color:C.green,fontSize:12}}>✓ {it.stale?"sesión editada a mano":"confirmado"}</span>}</div>
+                  <div style={{fontSize:12,color:C.muted,marginBottom:8}}>{reasonText(it)}</div>
+                  {!it.stale && (
+                    <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+                      {opts(it).map(([val,label]) => (
+                        <button key={String(val)} onClick={()=>setChoice(it, val)}
+                          style={{background:cur(it)===val?C.orange:C.surface2,border:`1px solid ${cur(it)===val?C.orange:C.border}`,color:cur(it)===val?"#fff":C.text,borderRadius:8,padding:"5px 12px",cursor:"pointer",fontSize:12,fontFamily:FONT}}>
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     );
