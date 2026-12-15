@@ -346,7 +346,7 @@ const C = {
   accentDim: "#06304a",
 };
 
-const FONT = "'Exo 2', system-ui, sans-serif";f
+const FONT = "'Exo 2', system-ui, sans-serif";
 const card  = { background:C.surface,  border:`1px solid ${C.border}`,  borderRadius:14, padding:"14px 18px", boxShadow:`0 0 14px ${C.orange}22, inset 0 0 24px #0006` };
 const card2 = { background:C.surface2, border:`1px solid ${C.border}`,  borderRadius:12, padding:"12px 16px", boxShadow:`0 0 10px ${C.accent}1f` };
 
