@@ -308,15 +308,17 @@ export function applyReview(sessions, item, choice) {
 const maxWeight = sets => { const w = (sets||[]).map(s=>s.weight).filter(w=>w!=null); return w.length ? Math.max(...w) : null; };
 
 const METRICS = [
-  { id:"peso",        label:"Peso",        unit:"kg", icon:"⚖️" },
-  { id:"grasa",       label:"% Grasa",     unit:"%",  icon:"📊" },
-  { id:"pecho",       label:"Pecho",       unit:"cm", icon:"📐" },
-  { id:"hombros",     label:"Hombros",     unit:"cm", icon:"📐" },
-  { id:"cintura",     label:"Cintura",     unit:"cm", icon:"📐" },
-  { id:"biceps",      label:"Bíceps",      unit:"cm", icon:"💪" },
-  { id:"muslo",       label:"Muslo",       unit:"cm", icon:"📐" },
-  { id:"pantorrilla", label:"Pantorrilla", unit:"cm", icon:"📐" },
+  { id:"peso",        label:"Peso",        unit:"kg", icon:"⚖️", how:"A diario: en ayunas, tras ir al baño y antes de beber. Mira la media de 7 días, no el dato suelto." },
+  { id:"grasa",       label:"% Grasa",     unit:"%",  icon:"📊", how:"Una vez al mes, siempre con el mismo aparato y a la misma hora. Las básculas fallan mucho: fíjate en la tendencia." },
+  { id:"cintura",     label:"Cintura",     unit:"cm", icon:"📐", how:"A la altura del ombligo, relajado, al final de una exhalación normal. Cinta paralela al suelo (compruébalo en el espejo)." },
+  { id:"pecho",       label:"Pecho",       unit:"cm", icon:"📐", how:"A la altura de los pezones, brazos abajo y relajados. Pasa la cinta por la espalda y mira en el espejo que quede recta." },
+  { id:"hombros",     label:"Hombros",     unit:"cm", icon:"📐", how:"Por la parte más ancha de los hombros, brazos caídos. Es la más difícil a solas: sujeta la cinta con una mano al pecho y pásala con la otra, o pide ayuda." },
+  { id:"biceps",      label:"Bíceps",      unit:"cm", icon:"💪", how:"Siempre el mismo brazo, flexionado y apretado, en el punto más grueso. Cierra la cinta con la otra mano." },
+  { id:"gluteo",      label:"Glúteo",      unit:"cm", icon:"🍑", how:"De pie, pies juntos y glúteos relajados. Por la parte más saliente del glúteo, cinta paralela al suelo: compruébalo de lado en el espejo." },
+  { id:"muslo",       label:"Muslo",       unit:"cm", icon:"📐", how:"De pie, peso repartido. A mitad entre la cadera y la rodilla, siempre la misma pierna (marca el punto la primera vez)." },
+  { id:"pantorrilla", label:"Pantorrilla", unit:"cm", icon:"📐", how:"De pie, en la parte más ancha de la pantorrilla, misma pierna que el muslo." },
 ];
+const TAPE_DAYS = 28; 
 
 const fmtTime = s => `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
 const fmtDate = iso => new Date(iso).toLocaleDateString("es-ES",{day:"numeric",month:"short"});
@@ -707,8 +709,14 @@ export default function GymTracker() {
 
   const daysSinceExport = lastExport ? Math.floor((Date.now()-lastExport)/864e5) : null;
   const needBackup = sessions.length > 0 && Date.now() > backupSnooze && (daysSinceExport==null || daysSinceExport >= 7);
+  const weighedToday = bodyMetrics.find(m => m.peso && new Date(m.date).toDateString()===new Date().toDateString());
+  const weekWeights = bodyMetrics.filter(m => m.peso && Date.now()-new Date(m.date) < 7*864e5).map(m => +m.peso);
+  const weekAvg = weekWeights.length ? (weekWeights.reduce((a,b)=>a+b,0)/weekWeights.length).toFixed(1) : null;
+  const lastTape = bodyMetrics.filter(m => METRICS.some(x => x.unit==="cm" && m[x.id])).slice(-1)[0];
+  const tapeDays = lastTape ? Math.floor((Date.now()-new Date(lastTape.date))/864e5) : null;
+  const tapeDue = tapeDays==null || tapeDays >= TAPE_DAYS;
+  const logTodayWeight = () => { if (!quickWtVal) return; saveMetrics([...bodyMetrics, { id:Date.now(), date:new Date().toISOString(), peso:quickWtVal }]); setQuickWtVal(""); };  
   const snoozeBackup = () => { const t = Date.now()+3*864e5; setBackupSnooze(t); try { localStorage.setItem("gym-backup-snooze", String(t)); } catch(e){} };
-
   const ex    = (wDay && activeExId) ? DAYS[wDay].exercises.find(e=>e.id===activeExId) : null;
   const total = wDay ? DAYS[wDay].exercises.length : 0;
   const mob   = winW < 768;
@@ -771,6 +779,10 @@ export default function GymTracker() {
         </div>
 
         <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:14}}>Warmup</div>
+                <details style={{fontSize:11,color:C.muted,marginBottom:4}}>
+                  <summary style={{cursor:"pointer",color:C.accentHi}}>cómo medir</summary>
+                  <div style={{lineHeight:1.35,marginTop:3}}>{m.how}</div>
+                </details>        
 
         {items.map((item, i) => {
           const checked = wuChecked.has(i);
@@ -844,6 +856,23 @@ export default function GymTracker() {
           <div style={{display:"grid", gridTemplateColumns: mob?"1fr":"1fr 340px", gap:32, alignItems:"start"}}>
             {/* Left: days */}
             <div>
+              <div style={{...card2,marginBottom:14,fontSize:13}}>
+                {weighedToday ? (
+                  <span>⚖️ Hoy: <b>{weighedToday.peso} kg</b>{weekAvg && <span style={{color:C.muted}}> · media 7 días: <b style={{color:C.accentHi}}>{weekAvg} kg</b> ({weekWeights.length} pesajes)</span>}</span>
+                ) : (
+                  <div style={{display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
+                    <span style={{flex:"1 1 160px"}}>⚖️ Peso de hoy <span style={{color:C.muted}}>(en ayunas, tras ir al baño){weekAvg && ` · media 7 días ${weekAvg} kg`}</span></span>
+                    <input type="number" step="0.1" value={quickWtVal} onChange={e=>setQuickWtVal(e.target.value)} placeholder="kg"
+                      style={{width:80,background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"6px",color:C.text,fontSize:16,fontFamily:"monospace",textAlign:"center",outline:"none"}}/>
+                    <button onClick={logTodayWeight} style={{background:C.orange,border:"none",borderRadius:8,padding:"7px 14px",color:"#fff",fontWeight:700,cursor:"pointer",fontFamily:FONT}}>OK</button>
+                  </div>
+                )}
+              </div>
+              {tapeDue && (
+                <div onClick={()=>setView("medidas")} style={{...card2,marginBottom:14,fontSize:13,cursor:"pointer",border:`1px solid ${C.accent}66`,color:C.accentHi}}>
+                  📏 {tapeDays==null ? "Aún no tienes medidas con cinta." : `Última medición con cinta hace ${tapeDays} días.`} Toca medir (cada 4 semanas) →
+                </div>
+              )}              
               {needBackup && (
                 <div style={{...card2,marginBottom:14,border:`1px solid ${C.orange}66`,fontSize:13,display:"flex",alignItems:"center",gap:8,flexWrap:"wrap"}}>
                   <span style={{flex:1}}>💾 {daysSinceExport==null ? "Aún no has descargado ninguna copia de seguridad." : `Última copia hace ${daysSinceExport} días.`}</span>
@@ -1618,6 +1647,11 @@ export default function GymTracker() {
 
         {/* Registrar medición */}
         <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Registrar medición</div>
+        <div style={{fontSize:13,color:C.muted,marginBottom:10}}>
+          {weekAvg ? <>Peso medio 7 días: <b style={{color:C.accentHi}}>{weekAvg} kg</b> · </> : null}
+          {tapeDue ? <span style={{color:C.accentHi}}>Toca medir con cinta hoy.</span> : <>Próxima medición con cinta en {TAPE_DAYS-tapeDays} días.</>}
+          {" "}Mide cada cosa 2 veces y apunta la media.
+        </div>    
         <div style={{...card,marginBottom:20}}>
           <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:14}}>
             {METRICS.map(m=>(
