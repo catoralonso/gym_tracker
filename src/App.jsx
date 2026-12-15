@@ -4,7 +4,7 @@ import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from "rec
 // Load Syne font
 const fontLink = document.createElement("link");
 fontLink.rel = "stylesheet";
-fontLink.href = "https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap";
+fontLink.href = "https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Exo+2:wght@500;600;700&family=Share+Tech+Mono&display=swap";
 document.head.appendChild(fontLink);
 
 // Synthwave look: sky gradient, sun, moving neon grid, glowing titles (all styles stay in this file)
@@ -12,7 +12,8 @@ const synthStyle = document.createElement("style");
 synthStyle.textContent = `
   html { background:#0d0221 !important; }
   body { margin:0; background:transparent !important; color:#f8f1ff; min-height:100vh; }
-  #root { width:auto; max-width:none; margin:0; border:none; text-align:left; display:block; }  /* undo Vite starter index.css */
+    #root { width:auto; max-width:none; margin:0; border:none; text-align:left; display:block; font-weight:500; -webkit-font-smoothing:antialiased; }  /* undo Vite starter index.css */
+  button, input, select { font-weight:500; }
   body::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
     background:
       radial-gradient(circle at 50% 62%, #ffd319 0, #ff8c42 8vh, #ff2a6d 15vh, transparent 15.3vh),
@@ -330,7 +331,7 @@ const C = {
   border:    "#4a2a80",
   borderHi:  "#ff2a6d",
   text:      "#f8f1ff",
-  muted:     "#a493d1",
+  muted:     "#c9bdf0",
   orange:    "#ff2a6d",  
   orangeHi:  "#ff6ec7",
   orangeDim: "#4a0d33",
@@ -345,7 +346,7 @@ const C = {
   accentDim: "#06304a",
 };
 
-const FONT = "'Rajdhani', system-ui, sans-serif";
+const FONT = "'Exo 2', system-ui, sans-serif";f
 const card  = { background:C.surface,  border:`1px solid ${C.border}`,  borderRadius:14, padding:"14px 18px", boxShadow:`0 0 14px ${C.orange}22, inset 0 0 24px #0006` };
 const card2 = { background:C.surface2, border:`1px solid ${C.border}`,  borderRadius:12, padding:"12px 16px", boxShadow:`0 0 10px ${C.accent}1f` };
 
