@@ -1566,4 +1566,375 @@ export default function GymTracker() {
               </div>
               <div style={{height:6,background:C.surface2,borderRadius:3,overflow:"hidden"}}>
                 <div style={{height:"100%",width:`${(dist[day]/distMax)*100}%`,background:C.orange,borderRadius:3,transition:"width 0.4s"}}/>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Volumen semanal */}
+        <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Volumen semanal (kg·reps)</div>
+        {volData.length >= 2 ? (
+          <div style={{...card,padding:"16px 6px 8px"}}>
+            <ResponsiveContainer width="100%" height={180}>
+              <LineChart data={volData} margin={{top:5,right:10,left:-10,bottom:5}}>
+                <XAxis dataKey="week" tick={{fontSize:10,fill:C.muted}} axisLine={false} tickLine={false}/>
+                <YAxis tick={{fontSize:10,fill:C.muted}} axisLine={false} tickLine={false} domain={["auto","auto"]}/>
+                <Tooltip contentStyle={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,fontSize:13,color:C.text}} formatter={v=>[`${v.toLocaleString()} kg·r`,"Volumen"]}/>
+                <Line type="monotone" dataKey="vol" stroke={C.yellow} strokeWidth={2.5} dot={{fill:C.yellow,r:4,strokeWidth:0}} activeDot={{r:6}}/>
+              </LineChart>
+            </ResponsiveContainer>
+          </div>
+        ) : (
+          <div style={{...card,textAlign:"center",padding:"30px",color:C.muted,fontSize:14}}>Necesitas más sesiones para ver la tendencia</div>
+        )}
+        {/* Semanas de entrenamiento */}
+        <div style={{marginTop:24}}>
+          <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Semanas de entrenamiento (últimas 8)</div>
+          {(() => {
+            const getWS = iso => { const d=new Date(iso),dow=d.getDay(),diff=d.getDate()-dow+(dow===0?-6:1); return new Date(d.getFullYear(),d.getMonth(),diff).toISOString().slice(0,10); };
+            const weeks = {}; sessions.forEach(s=>{ const ws=getWS(s.date); if(!weeks[ws]) weeks[ws]=[]; if(!weeks[ws].includes(s.day)) weeks[ws].push(s.day); });
+            const sorted = Object.entries(weeks).sort(([a],[b])=>a.localeCompare(b)).slice(-8);
+            if (!sorted.length) return <div style={{color:C.muted,fontSize:13}}>Sin datos aún</div>;
+            return sorted.map(([ws,days]) => (
+              <div key={ws} style={{display:"flex",alignItems:"center",gap:10,marginBottom:8}}>
+                <span style={{fontSize:12,color:C.muted,minWidth:70}}>{fmtDate(ws)}</span>
+                <div style={{display:"flex",gap:5,flex:1}}>
+                  {[1,2,3].map(d => (
+                    <div key={d} style={{flex:1,height:22,borderRadius:5,background:days.includes(d)?C.orange:C.surface2,border:`1px solid ${days.includes(d)?C.orange:C.border}`,display:"flex",alignItems:"center",justifyContent:"center",fontSize:11,color:days.includes(d)?"#000":C.muted,fontWeight:days.includes(d)?600:400}}>
+                      {days.includes(d)?`D${d}`:""}
+                    </div>
+                  ))}
+                </div>
+                <span style={{fontSize:11,color:days.length===3?C.green:C.muted,fontWeight:600,minWidth:30}}>{days.length}/3</span>
+              </div>
+            ));
+          })()}
+        </div>
+        </div>{/* end iW */}
+      </div>
+    );
+  }
+  // === MEDIDAS ===
+  if (view === "medidas") {
+    const last = bodyMetrics[bodyMetrics.length-1];
+    const first = bodyMetrics[0];
+    const selM = METRICS.find(m=>m.id===selMetric);
+    const chartData = bodyMetrics.filter(e=>e[selMetric]!=null&&e[selMetric]!=="").map(e=>({ date:fmtDate(e.date), val:parseFloat(e[selMetric]) }));
+    const firstVal = chartData.length ? chartData[0].val : null;
+    const lastVal  = chartData.length ? chartData[chartData.length-1].val : null;
+    const change   = firstVal && lastVal && firstVal!==0 ? ((lastVal-firstVal)/firstVal*100).toFixed(1) : null;
+
+    const logMetrics = () => {
+      const hasAny = METRICS.some(m=>metricForm[m.id]!=null&&metricForm[m.id]!=="");
+      if (!hasAny) return;
+      const vals = Object.fromEntries(Object.entries(metricForm).filter(([k,v]) => v!=="" && v!=null && k!=="grasa"));
+      const fat = navyBodyFat(vals, profile);
+      if (editMetricId) {
+        saveMetrics(bodyMetrics.map(e => e.id!==editMetricId ? e : { id:e.id, date:e.date, ...vals, ...(fat ? { grasa:fat } : (e.grasa && !(vals.cintura && vals.cuello)) ? { grasa:e.grasa } : {}) }));   // keep an old scale reading
+        setEditMetricId(null);
+      } else {
+        saveMetrics([...bodyMetrics, { id:Date.now(), date:new Date().toISOString(), ...vals, ...(fat ? { grasa:fat } : {}) }]);
+      }
+      setMetricForm({});
+    };
+
+    return (
+      <div style={{fontFamily:FONT,background:C.bg,color:C.text,minHeight:"100vh"}}>
+        {desktopNav}
+        <div style={iW}>
+        <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:24}}>
+          <button onClick={()=>setView("home")} style={{background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:mob?20:0,fontFamily:FONT,display:mob?"block":"none"}}>←</button>
+          <div style={{fontSize:22,fontWeight:700}}>Medidas corporales</div>
+        </div>
+        <div style={{display:"grid", gridTemplateColumns: mob?"1fr":"1fr 1fr", gap:32, alignItems:"start"}}>
+        <div>
+
+        {/* Última medición */}
+        {last && (
+          <div style={{marginBottom:20}}>
+            <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Última medición — {fmtDate(last.date)}</div>
+            <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:8}}>
+              {METRICS.map(m => last[m.id]!=null&&last[m.id]!=="" ? (
+                <div key={m.id} style={{...card2,textAlign:"center",padding:"10px 6px"}}>
+                  <div style={{fontSize:15,fontWeight:700,color:C.orange}}>{last[m.id]}</div>
+                  <div style={{fontSize:10,color:C.muted}}>{m.unit}</div>
+                  <div style={{fontSize:10,color:C.muted,marginTop:1}}>{m.label}</div>
+                </div>
+              ) : null)}
+            </div>
+          </div>
+        )}
+
+        {/* Registrar medición */}
+        <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Registrar medición</div>
+        <div style={{fontSize:13,color:C.muted,marginBottom:10}}>
+          {weekAvg ? <>Peso medio 7 días: <b style={{color:C.accentHi}}>{weekAvg} kg</b> · </> : null}
+          {tapeDue ? <span style={{color:C.accentHi}}>Toca medir con cinta hoy.</span> : <>Próxima medición con cinta en {TAPE_DAYS-tapeDays} días.</>}
+          {" "}Mide cada cosa 2 veces y apunta la media.
+        </div>
+        <div style={{...card2,marginBottom:12,fontSize:13,display:"flex",gap:8,alignItems:"center",flexWrap:"wrap"}}>
+          <span>📊 % grasa automático:</span>
+          <input type="number" placeholder="altura cm" value={profile.height||""} onChange={e=>saveProfile({ ...profile, height:e.target.value })}
+            style={{width:90,background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"6px",color:C.text,fontSize:15,fontFamily:"monospace",textAlign:"center",outline:"none"}}/>
+          <select value={profile.sex||""} onChange={e=>saveProfile({ ...profile, sex:e.target.value })}
+            style={{background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"6px",color:C.text,fontSize:14,fontFamily:FONT,outline:"none"}}>
+            <option value="">fórmula…</option><option value="h">hombre</option><option value="m">mujer</option>
+          </select>
+          <span style={{color:C.muted,fontSize:12,flexBasis:"100%"}}>Se calcula al guardar con cintura + cuello{profile.sex==="m" ? " + glúteo" : ""} (método US Navy).</span>
+        </div>
+        <div style={{...card,marginBottom:20}}>
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10,marginBottom:14}}>
+            {METRICS.filter(m=>!m.calc).map(m=>(
+              <div key={m.id}>
+                <div style={{fontSize:11,color:C.muted,marginBottom:4}}>{m.icon} {m.label} ({m.unit})</div>
+                <div style={{fontSize:11,color:C.accentHi,lineHeight:1.35,marginBottom:6}}>{m.how}</div>
+                <input type="number" step="0.1" value={metricForm[m.id]||""} onChange={e=>setMetricForm(p=>({...p,[m.id]:e.target.value}))} placeholder="—"
+                  style={{width:"100%",background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,padding:"8px",color:C.text,fontSize:16,fontFamily:"monospace",textAlign:"center",outline:"none",boxSizing:"border-box"}}/>
+              </div>
+            ))}
+          </div>
+          <button onClick={logMetrics}
+            style={{width:"100%",background:METRICS.some(m=>metricForm[m.id]!=null&&metricForm[m.id]!=="")?C.orange:C.surface2,border:"none",borderRadius:10,padding:"13px",color:METRICS.some(m=>metricForm[m.id]!=null&&metricForm[m.id]!=="")?C.bg:C.muted,fontFamily:FONT,fontWeight:700,fontSize:14,cursor:"pointer",transition:"all 0.15s"}}>
+            {editMetricId ? `Guardar cambios (${fmtDateY(bodyMetrics.find(e=>e.id===editMetricId)?.date)})` : "Guardar medición"}
+          </button>
+        </div>
+
+        {/* Gráfica por métrica */}
+        {bodyMetrics.length > 0 && (
+          <>
+            <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Evolución</div>
+            <div style={{display:"flex",gap:6,flexWrap:"wrap",marginBottom:14}}>
+              {METRICS.map(m=>(
+                <button key={m.id} onClick={()=>setSelMetric(m.id)}
+                  style={{background:selMetric===m.id?C.orange:C.surface2,border:`1px solid ${selMetric===m.id?C.orange:C.border}`,color:selMetric===m.id?C.bg:C.muted,borderRadius:20,padding:"4px 12px",fontSize:12,cursor:"pointer",fontFamily:FONT}}>
+                  {m.label}
+                </button>
+              ))}
+            </div>
+
+            {chartData.length >= 2 ? (
+              <>
+                <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gap:8,marginBottom:14}}>
+                  {[["Inicio",firstVal?`${firstVal}${selM.unit}`:"—",C.muted],["Actual",lastVal?`${lastVal}${selM.unit}`:"—",C.green],["Cambio",change?`${parseFloat(change)>=0?"+":""}${change}%`:"—",parseFloat(change)>=0?C.green:C.red]].map(([l,v,col])=>(
+                    <div key={l} style={{...card2,textAlign:"center"}}>
+                      <div style={{fontSize:18,fontWeight:700,color:col}}>{v}</div>
+                      <div style={{fontSize:11,color:C.muted,marginTop:2}}>{l}</div>
+                    </div>
+                  ))}
+                </div>
+                <div style={{...card,padding:"16px 6px 8px"}}>
+                  <ResponsiveContainer width="100%" height={180}>
+                    <LineChart data={chartData} margin={{top:5,right:10,left:-22,bottom:5}}>
+                      <XAxis dataKey="date" tick={{fontSize:10,fill:C.muted}} axisLine={false} tickLine={false}/>
+                      <YAxis tick={{fontSize:10,fill:C.muted,fontFamily:"monospace"}} axisLine={false} tickLine={false} domain={["auto","auto"]}/>
+                      <Tooltip contentStyle={{background:C.surface2,border:`1px solid ${C.border}`,borderRadius:8,fontSize:13,color:C.text}} formatter={v=>[`${v}${selM.unit}`,selM.label]}/>
+                      <Line type="monotone" dataKey="val" stroke={C.green} strokeWidth={2.5} dot={{fill:C.green,r:4,strokeWidth:0}} activeDot={{r:6}}/>
+                    </LineChart>
+                  </ResponsiveContainer>
+                </div>
+              </>
+            ) : (
+              <div style={{...card,textAlign:"center",padding:"30px",color:C.muted,fontSize:14}}>
+                {chartData.length===0?`Sin datos de ${selM.label} aún`:"Necesitas al menos 2 registros para ver la tendencia"}
+              </div>
+            )}
+          </>
+        )}
+        {bodyMetrics.length > 0 && (
+          <div style={{marginTop:20}}>
+            <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Registros</div>
+            {[...bodyMetrics].reverse().map(e => (
+              <div key={e.id} style={{...card2,marginBottom:6,fontSize:13,display:"flex",gap:8,alignItems:"center",border:`1px solid ${editMetricId===e.id?C.orange:C.border}`}}>
+                <div style={{flex:1}}>
+                  <b>{fmtDateY(e.date)}</b>
+                  <span style={{color:C.muted}}> · {METRICS.filter(m=>e[m.id]!=null&&e[m.id]!=="").map(m=>`${m.label.replace(" (calculado)","")} ${e[m.id]}${m.unit}`).join(" · ")}</span>
+                </div>
+                <button onClick={()=>{ const { id, date, ...vals } = e; setMetricForm(vals); setEditMetricId(e.id); window.scrollTo({ top:0, behavior:"smooth" }); }}
+                  style={{background:"none",border:`1px solid ${C.border}`,borderRadius:8,padding:"4px 10px",color:C.text,cursor:"pointer",fontFamily:FONT}}>✏️</button>
+                <button onClick={()=>{ if (window.confirm("¿Borrar este registro?")) { saveMetrics(bodyMetrics.filter(x=>x.id!==e.id)); if (editMetricId===e.id) { setEditMetricId(null); setMetricForm({}); } } }}
+                  style={{background:"none",border:`1px solid ${C.red}66`,borderRadius:8,padding:"4px 10px",color:C.red,cursor:"pointer",fontFamily:FONT}}>✕</button>
+              </div>
+            ))}
+            {editMetricId && <div onClick={()=>{ setEditMetricId(null); setMetricForm({}); }} style={{fontSize:12,color:C.muted,textDecoration:"underline",cursor:"pointer",marginTop:6}}>Cancelar edición</div>}
+          </div>
+        )}
+        </div>{/* right col */}
+        </div>{/* 2-col grid */}
+        </div>{/* iW */}
+      </div>
+    );
+  }
+
+  // === EDIT / MANUAL ENTRY ===
+  if (view === "edit" && draft) {
+    const d = draft;
+    const upd = patch => setDraft(p => ({ ...p, ...patch }));
+    const updEx = (xi, patch) => setDraft(p => ({ ...p, exercises: p.exercises.map((e,i) => i===xi ? { ...e, ...patch } : e) }));
+    const updSet = (xi, si, field, val) => setDraft(p => ({ ...p, exercises: p.exercises.map((e,i) => i!==xi ? e : { ...e, sets: e.sets.map((x,j) => j===si ? { ...x, [field]:val } : x) }) }));
+    const anyReps = d.exercises.some(e => e.sets.some(x => x.reps!==""));
+    const inp = {background:C.surface,border:`1px solid ${C.border}`,borderRadius:8,padding:"8px",color:C.text,fontSize:15,fontFamily:"monospace",textAlign:"center",outline:"none",width:"100%",boxSizing:"border-box"};
+    const lbl = {fontSize:11,color:C.muted,textTransform:"uppercase",letterSpacing:2,marginBottom:6};
+    const catalogIds = Object.keys(EXERCISES);
+    const exOptions = (cur) => (
+      <>
+        {!EXERCISES[cur] && <option value={cur}>{exName(cur)}</option>}
+        <optgroup label="Rutina">{catalogIds.filter(id=>ROUTINE_IDS.has(id)).map(id=><option key={id} value={id}>{EXERCISES[id].name}</option>)}</optgroup>
+        <optgroup label="Archivados">{catalogIds.filter(id=>!ROUTINE_IDS.has(id)).map(id=><option key={id} value={id}>{EXERCISES[id].name}</option>)}</optgroup>
+      </>
+    );
+    return (
+      <div style={{fontFamily:FONT,background:C.bg,color:C.text,minHeight:"100vh"}}>
+        {desktopNav}
+        <div style={iW}>
+          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:24}}>
+            <button onClick={()=>{ setDraft(null); setView(d.isNew?"home":"history"); }} style={{background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:20,fontFamily:FONT}}>←</button>
+            <div style={{fontSize:22,fontWeight:700,flex:1}}>{d.isNew ? "Registrar sesión pasada" : "Editar sesión"}</div>
+            {!d.isNew && <button onClick={()=>deleteSession(d.id)} style={{background:"none",border:`1px solid ${C.red}66`,color:C.red,borderRadius:8,padding:"6px 12px",cursor:"pointer",fontSize:12,fontFamily:FONT}}>Borrar sesión</button>}
+          </div>
+
+          <div style={{...card,marginBottom:16}}>
+            <div style={{display:"grid",gridTemplateColumns:mob?"1fr 1fr":"1fr 1fr 1fr 1fr",gap:12,marginBottom:8}}>
+              <div>
+                <div style={lbl}>Día</div>
+                <select value={d.day} onChange={e=>{ const day=+e.target.value; upd(d.isNew && !anyReps ? { day, exercises:routineDraftExercises(day) } : { day }); }}
+                  style={{...inp,fontFamily:FONT,textAlign:"left"}}>
+                  {[1,2,3].map(n=><option key={n} value={n}>Día {n}</option>)}
+                </select>
+              </div>
+              <div>
+                <div style={lbl}>Fecha</div>
+                <input type="date" value={d.date} onChange={e=>upd({date:e.target.value})} style={{...inp,fontFamily:FONT}}/>
+              </div>
+              <div>
+                <div style={lbl}>Inicio</div>
+                <input type="time" value={d.start} onChange={e=>upd({start:e.target.value})} style={inp}/>
+              </div>
+              <div>
+                <div style={lbl}>Fin</div>
+                <input type="time" value={d.end} onChange={e=>upd({end:e.target.value})} style={inp}/>
+              </div>
+            </div>
+            <div style={{fontSize:12,color:C.muted}}>
+              {d.end && d.start
+                ? (() => { let m = (new Date(`2000-01-01T${d.end}`)-new Date(`2000-01-01T${d.start}`))/60000; if (m<0) m+=1440; return `Duración: ${fmtDur(m*60)}`; })()
+                : "Sin hora de fin → duración desconocida"}
+              {d.end && <span onClick={()=>upd({end:""})} style={{marginLeft:10,textDecoration:"underline",cursor:"pointer"}}>marcar duración desconocida</span>}
+            </div>
+          </div>
+
+          <div style={{fontSize:11,color:C.muted,letterSpacing:3,textTransform:"uppercase",marginBottom:10}}>Ejercicios</div>
+          {d.exercises.map((e, xi) => (
+            <div key={xi} style={{...card,marginBottom:10}}>
+              <div style={{display:"flex",gap:8,alignItems:"center",marginBottom:10}}>
+                <select value={e.id} onChange={ev=>updEx(xi,{id:ev.target.value, srcName:undefined})} style={{...inp,fontFamily:FONT,textAlign:"left",flex:1}}>
+                  {exOptions(e.id)}
+                </select>
+                {eqChip(e.id)}
+                <button onClick={()=>setDraft(p=>({...p, exercises:p.exercises.filter((_,i)=>i!==xi)}))}
+                  style={{background:"none",border:"none",color:C.red,cursor:"pointer",fontSize:13,fontFamily:FONT,whiteSpace:"nowrap"}}>Quitar</button>
+              </div>
+              <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 28px",gap:8,marginBottom:4,fontSize:10,color:C.muted,textTransform:"uppercase",letterSpacing:1}}>
+                <span>Peso kg (total)</span><span>Reps</span><span>RIR</span><span/>
+              </div>
+              {e.sets.map((x, si) => (
+                <div key={si} style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr 28px",gap:8,marginBottom:6,alignItems:"center"}}>
+                  <input type="number" step="0.5" placeholder="—" value={x.weight} onChange={ev=>updSet(xi,si,"weight",ev.target.value)} style={inp}/>
+                  <input type="number" placeholder="reps" value={x.reps} onChange={ev=>updSet(xi,si,"reps",ev.target.value)} style={inp}/>
+                  <select value={x.rir} onChange={ev=>updSet(xi,si,"rir",ev.target.value)} style={{...inp,color:x.rir===""?C.muted:C.text}}>
+                    <option value="">{d.isNew ? "elige" : "no registrado"}</option>
+                    {[0,1,2,3,4,5].map(r=><option key={r} value={String(r)}>{r}</option>)}
+                  </select>
+                  <button onClick={()=>updEx(xi,{sets:e.sets.filter((_,j)=>j!==si)})}
+                    style={{background:"none",border:"none",color:C.red,cursor:"pointer",fontSize:18,padding:0,fontFamily:FONT}}>×</button>
+                </div>
+              ))}
+              <div style={{display:"flex",gap:8,marginTop:6}}>
+                <button onClick={()=>{ const last=e.sets[e.sets.length-1]; updEx(xi,{sets:[...e.sets, { weight:last?.weight??"", reps:"", rir:"" }]}); }}
+                  style={{background:"none",border:`1px dashed ${C.border}`,borderRadius:8,padding:"6px",flex:1,color:C.muted,cursor:"pointer",fontSize:13,fontFamily:FONT}}>
+                  + Añadir serie
+                </button>
+              </div>
+              <input type="text" value={e.note} onChange={ev=>updEx(xi,{note:ev.target.value})} placeholder="Nota (opcional)"
+                style={{...inp,fontFamily:FONT,textAlign:"left",fontSize:13,marginTop:8}}/>
+            </div>
+          ))}
+          <select value="" onChange={ev=>{ if(ev.target.value) setDraft(p=>({...p, exercises:[...p.exercises, { id:ev.target.value, note:"", sets:[emptySet()] }]})); }}
+            style={{...inp,fontFamily:FONT,textAlign:"left",color:C.muted,marginBottom:16}}>
+            <option value="">+ Añadir ejercicio…</option>
+            {exOptions("")}
+          </select>
+
+          {draftErr && <div style={{fontSize:13,color:C.red,background:C.redDim,borderRadius:8,padding:"8px 12px",marginBottom:10}}>{draftErr}</div>}
+          <button onClick={saveDraft}
+            style={{width:"100%",background:C.orange,border:"none",borderRadius:10,padding:"14px",color:"#fff",fontFamily:FONT,fontWeight:700,fontSize:15,cursor:"pointer"}}>
+            Guardar sesión
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // === REVIEW (doubtful migrated records) ===
+  if (view === "review") {
+    const groups = {};
+    review.forEach(it => (groups[it.exId] ||= []).push(it));
+    const setChoice = (it, choice) => {
+      const next = applyReview(sessions, it, choice);
+      save(next);
+      saveReview(review.map(r => r.id===it.id ? { ...r, ...(it.kind==="zero" ? { choice } : { factor:choice }), resolved:true } : r));
+    };
+    const confirmAll = items => saveReview(review.map(r => items.some(i=>i.id===r.id) ? { ...r, resolved:true } : r));
+    const reasonText = it => it.kind==="zero"
+      ? `Todo a 0 kg (${it.nSets} series). Ahora: peso no registrado.${it.suggest!=null?` Sesión anterior: ${it.suggest} kg.`:""}`
+      : it.reason==="noref" ? `Sin datos desde septiembre para comparar. Anotado ${it.orig.join("/")} kg.`
+      : it.reason==="unusual" ? `Valor inusual frente al nivel actual (~${it.ref} kg). Anotado ${it.orig.join("/")} kg.`
+      : `Dudoso: ¿una mancuerna o ya el total? Anotado ${it.orig.join("/")} kg, nivel actual ~${it.ref} kg.`;
+    const opts = it => it.kind==="zero"
+      ? [[null,"No registrado"], ...(it.suggest!=null ? [[it.suggest,`Usar ${it.suggest} kg`]] : [])]
+      : it.options.map(f => [f, f===1 ? `Dejar ${it.orig[0]} kg` : f===2 ? `Duplicar → ${round1(it.orig[0]*2)} kg` : `Mitad → ${round1(it.orig[0]/2)} kg`]);
+    const cur = it => it.kind==="zero" ? it.choice : it.factor;
+    return (
+      <div style={{fontFamily:FONT,background:C.bg,color:C.text,minHeight:"100vh"}}>
+        {desktopNav}
+        <div style={iW}>
+          <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:8}}>
+            <button onClick={()=>setView("home")} style={{background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:20,fontFamily:FONT}}>←</button>
+            <div style={{fontSize:22,fontWeight:700}}>Revisar registros antiguos</div>
+          </div>
+          <div style={{fontSize:13,color:C.muted,marginBottom:20}}>
+            Desde septiembre el peso de mancuernas es el total de las dos. Estos registros antiguos no estaban claros. La opción marcada es la que se aplicó; toca otra para cambiarla. {pendingReview} pendientes.
+          </div>
+          {review.length===0 && <div style={{color:C.muted}}>Nada que revisar.</div>}
+          {Object.entries(groups).map(([exId, items]) => (
+            <div key={exId} style={{...card,marginBottom:14}}>
+              <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
+                <div style={{fontSize:15,fontWeight:600}}>{exName(exId)}{eqChip(exId)}</div>
+                {items.some(i=>!i.resolved) && <button onClick={()=>confirmAll(items)} style={{background:C.greenDim,border:`1px solid ${C.green}44`,color:C.green,borderRadius:8,padding:"4px 12px",cursor:"pointer",fontSize:12,fontFamily:FONT}}>✓ Confirmar todo</button>}
+              </div>
+              {items.map(it => (
+                <div key={it.id} style={{borderTop:`1px solid ${C.border}`,padding:"10px 0",opacity:it.resolved?0.6:1}}>
+                  <div style={{fontSize:13,marginBottom:4}}>{fmtDateY(it.date)} {it.resolved && <span style={{color:C.green,fontSize:12}}>✓ {it.stale?"sesión editada a mano":"confirmado"}</span>}</div>
+                  <div style={{fontSize:12,color:C.muted,marginBottom:8}}>{reasonText(it)}</div>
+                  {!it.stale && (
+                    <div style={{display:"flex",gap:6,flexWrap:"wrap"}}>
+                      {opts(it).map(([val,label]) => (
+                        <button key={String(val)} onClick={()=>setChoice(it, val)}
+                          style={{background:cur(it)===val?C.orange:C.surface2,border:`1px solid ${cur(it)===val?C.orange:C.border}`,color:cur(it)===val?"#fff":C.text,borderRadius:8,padding:"5px 12px",cursor:"pointer",fontSize:12,fontFamily:FONT}}>
+                          {label}
+                        </button>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    );
+  }
+
+  return null;
+}
+
     
